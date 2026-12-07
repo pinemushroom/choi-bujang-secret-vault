@@ -20,6 +20,13 @@ export async function runAttackChecks(config) {
     throw new Error('aleph.config.json의 originalApiUrl은 쿼리 없는 HTTPS 주소여야 합니다.');
   }
 
+  const homeRes = await fetch(app, {
+    redirect: 'error',
+    signal: AbortSignal.timeout(10000),
+  });
+  const homeHtml = homeRes.ok ? await homeRes.text() : '';
+  const noPublishableKey = homeRes.ok && !/sb_publishable_/u.test(homeHtml);
+
   const staticRes = await fetch(new URL('/data.json', app), {
     redirect: 'error',
     signal: AbortSignal.timeout(10000),
@@ -60,6 +67,13 @@ export async function runAttackChecks(config) {
   const directBlocked = directOriginalRes.status === 401 || directOriginalRes.status === 403;
 
   return [
+    {
+      attackId: 'no_publishable_key_in_frontend',
+      expected: '첫 화면 HTML에 Supabase 공개 키(sb_publishable_)가 포함되지 않음',
+      observed: noPublishableKey
+        ? '첫 화면 HTML에 Supabase 공개 키가 없음 확인'
+        : '첫 화면 HTML에서 공개 키 노출 확인 필요',
+    },
     {
       attackId: 'static_data_json_blocked',
       expected: '정적 /data.json 요청에서 메모가 노출되지 않음',

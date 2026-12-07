@@ -32,9 +32,9 @@
 </head>
 <body>
   <main>
-    <div class="eyebrow">BYTE BACK · 3단계 실제 로그인 및 인증 API</div>
+    <div class="eyebrow">BYTE BACK · 5단계 서버 단일 경로 자료실</div>
     <h1>인증된 자료실</h1>
-    <p>Supabase Auth로 로그인한 사용자만 서버 토큰 검증을 거쳐 가상 메모를 조회·추가·수정·삭제할 수 있습니다.</p>
+    <p>로그인과 모든 가상 메모 조회·추가·수정·삭제 요청이 서버 함수를 통해서만 처리됩니다.</p>
 
     <section id="login-box" class="card">
       <h2>이메일 · 비밀번호 로그인</h2>
@@ -77,12 +77,7 @@
   </main>
 
   <script type="module">
-    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/+esm';
-
-    const SUPABASE_URL = 'https://txcakhgpootavttdbhgd.supabase.co';
-    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Pccr-GZzpOmCzUno4sWt8A_CCA8VMRz';
-    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-
+    const SESSION_KEY = 'bb_vault_session';
     const loginBox = document.querySelector('#login-box');
     const vaultBox = document.querySelector('#vault-box');
     const loggedOutNotice = document.querySelector('#logged-out-notice');
@@ -92,6 +87,24 @@
     const notesList = document.querySelector('#notes');
 
     let currentSession = null;
+
+    function readStoredSession() {
+      try {
+        const raw = sessionStorage.getItem(SESSION_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return typeof parsed?.access_token === 'string' && parsed.access_token ? parsed : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function writeStoredSession(session) {
+      try {
+        if (session) sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+        else sessionStorage.removeItem(SESSION_KEY);
+      } catch {}
+    }
 
     function showBoxError(el, msg) {
       if (!msg) { el.textContent = ''; el.classList.add('hidden'); return; }
@@ -110,6 +123,11 @@
       if (!currentSession) return;
       showBoxError(apiStatus, '');
       const res = await fetch('/api/memos', { headers: authHeaders(), cache: 'no-store' });
+      if (res.status === 401) {
+        await syncSession(null);
+        showBoxError(authError, '세션이 만료되었습니다. 다시 로그인해 주세요.');
+        return;
+      }
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
         showBoxError(apiStatus, err.error || `메모 조회 실패 (HTTP ${res.status})`);
@@ -185,13 +203,14 @@
 
     async function syncSession(session) {
       currentSession = session;
+      writeStoredSession(session);
       showBoxError(authError, '');
       showBoxError(apiStatus, '');
-      if (session?.user) {
+      if (session?.access_token) {
         loginBox.classList.add('hidden');
         loggedOutNotice.classList.add('hidden');
         vaultBox.classList.remove('hidden');
-        userEmailEl.textContent = session.user.email || session.user.id;
+        userEmailEl.textContent = session.user?.email || session.user?.id || '인증된 사용자';
         await loadMemos();
       } else {
         vaultBox.classList.add('hidden');
@@ -206,16 +225,21 @@
       showBoxError(authError, '');
       const email = document.querySelector('#email').value.trim();
       const password = document.querySelector('#password').value;
-      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) {
-        showBoxError(authError, `로그인 실패: ${error.message}`);
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.access_token) {
+        showBoxError(authError, `로그인 실패: ${data.error || `HTTP ${res.status}`}`);
         return;
       }
-      await syncSession(data.session);
+      document.querySelector('#password').value = '';
+      await syncSession({ access_token: data.access_token, user: data.user });
     });
 
     document.querySelector('#logout-btn').addEventListener('click', async () => {
-      await supabase.auth.signOut();
       await syncSession(null);
     });
 
@@ -239,11 +263,7 @@
       await loadMemos();
     });
 
-    const { data: { session } } = await supabase.auth.getSession();
-    await syncSession(session);
-    supabase.auth.onAuthStateChange((_event, nextSession) => {
-      syncSession(nextSession);
-    });
+    await syncSession(readStoredSession());
   </script>
 </body>
 </html>

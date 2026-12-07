@@ -1,0 +1,58 @@
+{
+  "mitreTechnique": "T1190",
+  "patterns": [
+    {
+      "name": "t1190_repeated_sql_injection",
+      "conditions": {
+        "mitre": "T1190",
+        "minRuleLevel": 10,
+        "minRepeatCount": 8,
+        "signals": [
+          "요청 인자 또는 경로에 SQL 구문 이어 붙이기·조건 조작 표기 반복",
+          "동일 출발 주소에서 연속된 데이터베이스 조회 주입 시도"
+        ]
+      },
+      "rationale": "MITRE ATT&CK T1190(Exploit Public-Facing Application): 외부 공개 웹 애플리케이션의 입력 인자에 SQL 구문을 반복 주입해 데이터베이스 조회를 조작하려는 공격 행위입니다."
+    },
+    {
+      "name": "t1190_repeated_script_command_injection",
+      "conditions": {
+        "mitre": "T1190",
+        "minRuleLevel": 10,
+        "minRepeatCount": 8,
+        "signals": [
+          "요청 인자 안의 스크립트 삽입 표기(<script> 등) 반복",
+          "명령 구분자 표기 또는 스크립트·SQL 혼합 주입 페이로드 연속 전송"
+        ]
+      },
+      "rationale": "MITRE ATT&CK T1190(Exploit Public-Facing Application): 웹 요청 매개변수에 스크립트 태그나 명령 구분자 표기를 반복 삽입해 실행 흐름을 탈취하려는 공격 행위입니다."
+    },
+    {
+      "name": "t1190_repeated_path_traversal",
+      "conditions": {
+        "mitre": "T1190",
+        "minRuleLevel": 10,
+        "minRepeatCount": 8,
+        "signals": [
+          "파일 경로 인자에서 상위 디렉터리 이동(../) 또는 경로 이탈 표기 반복",
+          "동일 출발 주소에서 허용된 자료실 경로 밖으로 연속 탐색 시도"
+        ]
+      },
+      "rationale": "MITRE ATT&CK T1190(Exploit Public-Facing Application): 파일 조회 매개변수에 상위 경로 이동(../) 표기를 반복 넣어 공개 디렉터리 밖의 파일에 접근하려는 공격 행위입니다."
+    },
+    {
+      "name": "t1190_single_suspicious_input_probe",
+      "conditions": {
+        "mitre": "T1190",
+        "minRuleLevel": 5,
+        "maxRuleLevel": 9,
+        "maxRepeatCount": 4,
+        "signals": [
+          "반복 없는 1회성 따옴표·구분 문자·키워드(select, script, sql, up) 포함 요청",
+          "주입처럼 보이나 연속 반복이 확인되지 않은 단발 의심 요청"
+        ]
+      },
+      "rationale": "MITRE ATT&CK T1190(Exploit Public-Facing Application): 단발성 특수문자나 예약어 검색은 정상 수업·메모 조회와 겹칠 수 있으므로 즉시 차단 대신 경보(alert)로 추적해야 합니다."
+    }
+  ]
+}

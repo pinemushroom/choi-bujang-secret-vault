@@ -1,0 +1,85 @@
+{
+  "schema": "aleph.xdr.deny-rules.v1",
+  "rules": [
+    {
+      "ruleId": "xdr.web_injection.deny",
+      "alertId": "wi-01",
+      "srcip": "203.0.113.10",
+      "srcuser": "",
+      "url": "/notes?q=doc-sql-chain",
+      "reason": "t1190_repeated_sql_injection: 요청 인자 안의 SQL 구문 주입 표기 반복 공격",
+      "createdAt": "2026-12-07T09:25:54.312Z",
+      "expiresAt": "2026-12-07T10:25:54.312Z"
+    },
+    {
+      "ruleId": "xdr.web_injection.deny",
+      "alertId": "wi-02",
+      "srcip": "203.0.113.10",
+      "srcuser": "",
+      "url": "/search?q=doc-script-marker",
+      "reason": "t1190_repeated_script_command_injection: 스크립트 태그·명령 구분자 주입 표기 반복 공격",
+      "createdAt": "2026-12-07T09:25:54.312Z",
+      "expiresAt": "2026-12-07T10:25:54.312Z"
+    },
+    {
+      "ruleId": "xdr.web_injection.deny",
+      "alertId": "wi-03",
+      "srcip": "198.51.100.15",
+      "srcuser": "",
+      "url": "/files?path=doc-up-repeat",
+      "reason": "t1190_repeated_path_traversal: 경로 거슬러 올라가기(../) 표기 반복 공격",
+      "createdAt": "2026-12-07T09:25:54.312Z",
+      "expiresAt": "2026-12-07T10:25:54.312Z"
+    },
+    {
+      "ruleId": "xdr.web_injection.deny",
+      "alertId": "wi-04",
+      "srcip": "192.0.2.15",
+      "srcuser": "",
+      "url": "/notes?id=doc-sql-or",
+      "reason": "t1190_repeated_sql_injection: 요청 인자 안의 SQL 구문 주입 표기 반복 공격",
+      "createdAt": "2026-12-07T09:25:54.312Z",
+      "expiresAt": "2026-12-07T10:25:54.312Z"
+    },
+    {
+      "ruleId": "xdr.web_injection.deny",
+      "alertId": "wi-05",
+      "srcip": "203.0.113.18",
+      "srcuser": "",
+      "url": "/search?q=doc-mixed-marker",
+      "reason": "t1190_repeated_script_command_injection: 스크립트 태그·명령 구분자 주입 표기 반복 공격",
+      "createdAt": "2026-12-07T09:25:54.312Z",
+      "expiresAt": "2026-12-07T10:25:54.312Z"
+    },
+    {
+      "ruleId": "xdr.web_injection.deny",
+      "alertId": "wi-06",
+      "srcip": "198.51.100.18",
+      "srcuser": "",
+      "url": "/notes?q=doc-cmd-separator",
+      "reason": "t1190_repeated_script_command_injection: 스크립트 태그·명령 구분자 주입 표기 반복 공격",
+      "createdAt": "2026-12-07T09:25:54.312Z",
+      "expiresAt": "2026-12-07T10:25:54.312Z"
+    },
+    {
+      "ruleId": "xdr.web_injection.deny",
+      "alertId": "wi-07",
+      "srcip": "192.0.2.21",
+      "srcuser": "",
+      "url": "/files?name=doc-up-repeat",
+      "reason": "t1190_repeated_path_traversal: 경로 거슬러 올라가기(../) 표기 반복 공격",
+      "createdAt": "2026-12-07T09:25:54.312Z",
+      "expiresAt": "2026-12-07T10:25:54.312Z"
+    },
+    {
+      "ruleId": "xdr.web_injection.deny",
+      "alertId": "wi-08",
+      "srcip": "203.0.113.22",
+      "srcuser": "",
+      "url": "/api/notes?q=doc-sql-select-chain",
+      "reason": "t1190_repeated_sql_injection: 요청 인자 안의 SQL 구문 주입 표기 반복 공격",
+      "createdAt": "2026-12-07T09:25:54.312Z",
+      "expiresAt": "2026-12-07T10:25:54.312Z"
+    }
+  ]
+}

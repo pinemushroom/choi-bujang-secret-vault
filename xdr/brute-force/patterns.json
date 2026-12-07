@@ -1,0 +1,47 @@
+{
+  "mitreTechnique": "T1110",
+  "patterns": [
+    {
+      "name": "t1110_password_spraying_multi_account",
+      "conditions": {
+        "mitre": "T1110",
+        "minRuleLevel": 10,
+        "minTargetAccountsOrFailures": 15,
+        "signals": [
+          "동일 출발 주소에서 여러 계정에 같은 비밀번호 연속 대입",
+          "계정 이름을 바꿔 가며 다수 계정에 일정 간격으로 로그인 실패 유발"
+        ]
+      },
+      "rationale": "MITRE ATT&CK T1110.003(Password Spraying): 계정 잠금을 회피하기 위해 단일 출발 주소에서 다수 계정에 동일한 비밀번호나 일정한 주기로 로그인을 시도하는 행위입니다."
+    },
+    {
+      "name": "t1110_rapid_single_source_failures",
+      "conditions": {
+        "mitre": "T1110",
+        "minRuleLevel": 10,
+        "minFailureCount": 15,
+        "requireNoSuccess": true,
+        "signals": [
+          "짧은 시간(1~3분) 안에 동일 출발 주소 또는 동일 계정에 대량 로그인 실패 연속 누적",
+          "로그인 성공 없이 연속 비밀번호 대입 시도 지속"
+        ]
+      },
+      "rationale": "MITRE ATT&CK T1110.001(Password Guessing): 짧은 시간 안에 동일 출발 주소나 단일 계정을 대상으로 대량의 로그인 실패가 연속 누적되는 무차별 대입 공격입니다."
+    },
+    {
+      "name": "t1110_low_volume_suspicious_failures",
+      "conditions": {
+        "mitre": "T1110",
+        "minRuleLevel": 5,
+        "maxRuleLevel": 9,
+        "minFailureCount": 3,
+        "maxFailureCount": 14,
+        "signals": [
+          "임계치 미만의 반복 로그인 실패(3~14건) 또는 실패 누적 후 로그인 성공",
+          "비정형 간격의 소규모 로그인 실패 반복"
+        ]
+      },
+      "rationale": "MITRE ATT&CK T1110(Brute Force): 즉시 차단 임계치에는 못 미치나 일상적인 단발 오타(1건)를 초과하는 반복 로그인 실패가 관측되어 경보 및 추적이 필요한 행위입니다."
+    }
+  ]
+}

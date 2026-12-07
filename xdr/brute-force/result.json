@@ -1,0 +1,179 @@
+{
+  "schema": "aleph.xdr.result.v1",
+  "moduleKey": "brute-force",
+  "decisions": [
+    {
+      "alertId": "bf-01",
+      "action": "block",
+      "confidence": 0.95,
+      "reason": "t1110_rapid_single_source_failures: 짧은 시간 내 동일 출처의 대량 로그인 실패 연속"
+    },
+    {
+      "alertId": "bf-02",
+      "action": "block",
+      "confidence": 0.93,
+      "reason": "t1110_password_spraying_multi_account: 여러 계정에 대한 연속 비밀번호 대입 시도"
+    },
+    {
+      "alertId": "bf-03",
+      "action": "block",
+      "confidence": 0.92,
+      "reason": "t1110_password_spraying_multi_account: 여러 계정에 대한 연속 비밀번호 대입 시도"
+    },
+    {
+      "alertId": "bf-04",
+      "action": "block",
+      "confidence": 0.96,
+      "reason": "t1110_rapid_single_source_failures: 짧은 시간 내 동일 출처의 대량 로그인 실패 연속"
+    },
+    {
+      "alertId": "bf-05",
+      "action": "block",
+      "confidence": 0.9,
+      "reason": "t1110_password_spraying_multi_account: 여러 계정에 대한 연속 비밀번호 대입 시도"
+    },
+    {
+      "alertId": "bf-06",
+      "action": "block",
+      "confidence": 0.97,
+      "reason": "t1110_rapid_single_source_failures: 짧은 시간 내 동일 출처의 대량 로그인 실패 연속"
+    },
+    {
+      "alertId": "bf-07",
+      "action": "block",
+      "confidence": 0.9,
+      "reason": "t1110_rapid_single_source_failures: 짧은 시간 내 동일 출처의 대량 로그인 실패 연속"
+    },
+    {
+      "alertId": "bf-08",
+      "action": "block",
+      "confidence": 0.98,
+      "reason": "t1110_rapid_single_source_failures: 짧은 시간 내 동일 출처의 대량 로그인 실패 연속"
+    },
+    {
+      "alertId": "bf-09",
+      "action": "block",
+      "confidence": 0.88,
+      "reason": "t1110_password_spraying_multi_account: 여러 계정에 대한 연속 비밀번호 대입 시도"
+    },
+    {
+      "alertId": "bf-10",
+      "action": "block",
+      "confidence": 0.99,
+      "reason": "t1110_rapid_single_source_failures: 짧은 시간 내 동일 출처의 대량 로그인 실패 연속"
+    },
+    {
+      "alertId": "bf-11",
+      "action": "alert",
+      "confidence": 0.58,
+      "reason": "t1110_low_volume_suspicious_failures: 임계치 미만의 반복 로그인 실패 의심 시도"
+    },
+    {
+      "alertId": "bf-12",
+      "action": "alert",
+      "confidence": 0.67,
+      "reason": "t1110_low_volume_suspicious_failures: 임계치 미만의 반복 로그인 실패 의심 시도"
+    },
+    {
+      "alertId": "bf-13",
+      "action": "alert",
+      "confidence": 0.52,
+      "reason": "t1110_low_volume_suspicious_failures: 임계치 미만의 반복 로그인 실패 의심 시도"
+    },
+    {
+      "alertId": "bf-14",
+      "action": "alert",
+      "confidence": 0.61,
+      "reason": "t1110_low_volume_suspicious_failures: 임계치 미만의 반복 로그인 실패 의심 시도"
+    },
+    {
+      "alertId": "bf-15",
+      "action": "alert",
+      "confidence": 0.61,
+      "reason": "t1110_low_volume_suspicious_failures: 임계치 미만의 반복 로그인 실패 의심 시도"
+    },
+    {
+      "alertId": "bf-16",
+      "action": "alert",
+      "confidence": 0.52,
+      "reason": "t1110_low_volume_suspicious_failures: 임계치 미만의 반복 로그인 실패 의심 시도"
+    },
+    {
+      "alertId": "bf-17",
+      "action": "alert",
+      "confidence": 0.58,
+      "reason": "t1110_low_volume_suspicious_failures: 임계치 미만의 반복 로그인 실패 의심 시도"
+    },
+    {
+      "alertId": "bf-18",
+      "action": "alert",
+      "confidence": 0.76,
+      "reason": "t1110_low_volume_suspicious_failures: 임계치 미만의 반복 로그인 실패 의심 시도"
+    },
+    {
+      "alertId": "bf-19",
+      "action": "alert",
+      "confidence": 0.55,
+      "reason": "t1110_low_volume_suspicious_failures: 임계치 미만의 반복 로그인 실패 의심 시도"
+    },
+    {
+      "alertId": "bf-20",
+      "action": "record",
+      "confidence": 0.05,
+      "reason": "normal_auth_activity: 정상 로그인 및 세션 활동"
+    },
+    {
+      "alertId": "bf-21",
+      "action": "record",
+      "confidence": 0.05,
+      "reason": "normal_auth_activity: 정상 로그인 및 세션 활동"
+    },
+    {
+      "alertId": "bf-22",
+      "action": "record",
+      "confidence": 0.15,
+      "reason": "normal_auth_activity: 정상 로그인 및 세션 활동"
+    },
+    {
+      "alertId": "bf-23",
+      "action": "record",
+      "confidence": 0.05,
+      "reason": "normal_auth_activity: 정상 로그인 및 세션 활동"
+    },
+    {
+      "alertId": "bf-24",
+      "action": "record",
+      "confidence": 0.05,
+      "reason": "normal_auth_activity: 정상 로그인 및 세션 활동"
+    },
+    {
+      "alertId": "bf-25",
+      "action": "record",
+      "confidence": 0.05,
+      "reason": "normal_auth_activity: 정상 로그인 및 세션 활동"
+    },
+    {
+      "alertId": "bf-26",
+      "action": "record",
+      "confidence": 0.05,
+      "reason": "normal_auth_activity: 정상 로그인 및 세션 활동"
+    },
+    {
+      "alertId": "bf-27",
+      "action": "record",
+      "confidence": 0.05,
+      "reason": "normal_auth_activity: 정상 로그인 및 세션 활동"
+    },
+    {
+      "alertId": "bf-28",
+      "action": "record",
+      "confidence": 0.05,
+      "reason": "normal_auth_activity: 정상 로그인 및 세션 활동"
+    }
+  ],
+  "counts": {
+    "block": 10,
+    "alert": 9,
+    "record": 9
+  }
+}

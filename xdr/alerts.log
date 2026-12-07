@@ -1,0 +1,28 @@
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-01","action":"block","confidence":0.95,"srcip":"203.0.113.10","srcuser":"user01","reason":"t1110_rapid_single_source_failures: 짧은 시간 내 동일 출처의 대량 로그인 실패 연속"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-02","action":"block","confidence":0.93,"srcip":"203.0.113.10","srcuser":"user01","reason":"t1110_password_spraying_multi_account: 여러 계정에 대한 연속 비밀번호 대입 시도"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-03","action":"block","confidence":0.92,"srcip":"198.51.100.20","srcuser":"user02","reason":"t1110_password_spraying_multi_account: 여러 계정에 대한 연속 비밀번호 대입 시도"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-04","action":"block","confidence":0.96,"srcip":"192.0.2.30","srcuser":"user02","reason":"t1110_rapid_single_source_failures: 짧은 시간 내 동일 출처의 대량 로그인 실패 연속"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-05","action":"block","confidence":0.9,"srcip":"203.0.113.21","srcuser":"user03","reason":"t1110_password_spraying_multi_account: 여러 계정에 대한 연속 비밀번호 대입 시도"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-06","action":"block","confidence":0.97,"srcip":"198.51.100.44","srcuser":"user03","reason":"t1110_rapid_single_source_failures: 짧은 시간 내 동일 출처의 대량 로그인 실패 연속"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-07","action":"block","confidence":0.9,"srcip":"203.0.113.15","srcuser":"user04","reason":"t1110_rapid_single_source_failures: 짧은 시간 내 동일 출처의 대량 로그인 실패 연속"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-08","action":"block","confidence":0.98,"srcip":"192.0.2.18","srcuser":"user05","reason":"t1110_rapid_single_source_failures: 짧은 시간 내 동일 출처의 대량 로그인 실패 연속"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-09","action":"block","confidence":0.88,"srcip":"198.51.100.8","srcuser":"user06","reason":"t1110_password_spraying_multi_account: 여러 계정에 대한 연속 비밀번호 대입 시도"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-10","action":"block","confidence":0.99,"srcip":"203.0.113.40","srcuser":"user06","reason":"t1110_rapid_single_source_failures: 짧은 시간 내 동일 출처의 대량 로그인 실패 연속"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-11","action":"alert","confidence":0.58,"srcip":"192.0.2.50","srcuser":"user01","reason":"t1110_low_volume_suspicious_failures: 임계치 미만의 반복 로그인 실패 의심 시도"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-12","action":"alert","confidence":0.67,"srcip":"198.51.100.50","srcuser":"user02","reason":"t1110_low_volume_suspicious_failures: 임계치 미만의 반복 로그인 실패 의심 시도"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-13","action":"alert","confidence":0.52,"srcip":"203.0.113.50","srcuser":"user03","reason":"t1110_low_volume_suspicious_failures: 임계치 미만의 반복 로그인 실패 의심 시도"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-14","action":"alert","confidence":0.61,"srcip":"192.0.2.51","srcuser":"user04","reason":"t1110_low_volume_suspicious_failures: 임계치 미만의 반복 로그인 실패 의심 시도"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-15","action":"alert","confidence":0.61,"srcip":"198.51.100.51","srcuser":"user05","reason":"t1110_low_volume_suspicious_failures: 임계치 미만의 반복 로그인 실패 의심 시도"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-16","action":"alert","confidence":0.52,"srcip":"203.0.113.51","srcuser":"user05","reason":"t1110_low_volume_suspicious_failures: 임계치 미만의 반복 로그인 실패 의심 시도"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-17","action":"alert","confidence":0.58,"srcip":"192.0.2.52","srcuser":"user06","reason":"t1110_low_volume_suspicious_failures: 임계치 미만의 반복 로그인 실패 의심 시도"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-18","action":"alert","confidence":0.76,"srcip":"198.51.100.52","srcuser":"user07","reason":"t1110_low_volume_suspicious_failures: 임계치 미만의 반복 로그인 실패 의심 시도"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-19","action":"alert","confidence":0.55,"srcip":"203.0.113.52","srcuser":"user08","reason":"t1110_low_volume_suspicious_failures: 임계치 미만의 반복 로그인 실패 의심 시도"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-20","action":"record","confidence":0.05,"srcip":"192.0.2.60","srcuser":"user01","reason":"normal_auth_activity: 정상 로그인 및 세션 활동"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-21","action":"record","confidence":0.05,"srcip":"192.0.2.60","srcuser":"user01","reason":"normal_auth_activity: 정상 로그인 및 세션 활동"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-22","action":"record","confidence":0.15,"srcip":"198.51.100.60","srcuser":"user02","reason":"normal_auth_activity: 정상 로그인 및 세션 활동"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-23","action":"record","confidence":0.05,"srcip":"203.0.113.60","srcuser":"user03","reason":"normal_auth_activity: 정상 로그인 및 세션 활동"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-24","action":"record","confidence":0.05,"srcip":"192.0.2.61","srcuser":"user04","reason":"normal_auth_activity: 정상 로그인 및 세션 활동"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-25","action":"record","confidence":0.05,"srcip":"198.51.100.61","srcuser":"user05","reason":"normal_auth_activity: 정상 로그인 및 세션 활동"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-26","action":"record","confidence":0.05,"srcip":"203.0.113.61","srcuser":"user06","reason":"normal_auth_activity: 정상 로그인 및 세션 활동"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-27","action":"record","confidence":0.05,"srcip":"192.0.2.62","srcuser":"user07","reason":"normal_auth_activity: 정상 로그인 및 세션 활동"}
+{"loggedAt":"2026-12-07T09:20:58.061Z","alertId":"bf-28","action":"record","confidence":0.05,"srcip":"198.51.100.62","srcuser":"user08","reason":"normal_auth_activity: 정상 로그인 및 세션 활동"}

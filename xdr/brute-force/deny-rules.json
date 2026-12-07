@@ -1,0 +1,95 @@
+{
+  "schema": "aleph.xdr.deny-rules.v1",
+  "rules": [
+    {
+      "ruleId": "xdr.brute_force.deny",
+      "alertId": "bf-01",
+      "srcip": "203.0.113.10",
+      "srcuser": "user01",
+      "reason": "t1110_rapid_single_source_failures: 짧은 시간 내 동일 출처의 대량 로그인 실패 연속",
+      "createdAt": "2026-12-07T09:20:58.061Z",
+      "expiresAt": "2026-12-07T10:20:58.061Z"
+    },
+    {
+      "ruleId": "xdr.brute_force.deny",
+      "alertId": "bf-02",
+      "srcip": "203.0.113.10",
+      "srcuser": "user01",
+      "reason": "t1110_password_spraying_multi_account: 여러 계정에 대한 연속 비밀번호 대입 시도",
+      "createdAt": "2026-12-07T09:20:58.061Z",
+      "expiresAt": "2026-12-07T10:20:58.061Z"
+    },
+    {
+      "ruleId": "xdr.brute_force.deny",
+      "alertId": "bf-03",
+      "srcip": "198.51.100.20",
+      "srcuser": "user02",
+      "reason": "t1110_password_spraying_multi_account: 여러 계정에 대한 연속 비밀번호 대입 시도",
+      "createdAt": "2026-12-07T09:20:58.061Z",
+      "expiresAt": "2026-12-07T10:20:58.061Z"
+    },
+    {
+      "ruleId": "xdr.brute_force.deny",
+      "alertId": "bf-04",
+      "srcip": "192.0.2.30",
+      "srcuser": "user02",
+      "reason": "t1110_rapid_single_source_failures: 짧은 시간 내 동일 출처의 대량 로그인 실패 연속",
+      "createdAt": "2026-12-07T09:20:58.061Z",
+      "expiresAt": "2026-12-07T10:20:58.061Z"
+    },
+    {
+      "ruleId": "xdr.brute_force.deny",
+      "alertId": "bf-05",
+      "srcip": "203.0.113.21",
+      "srcuser": "user03",
+      "reason": "t1110_password_spraying_multi_account: 여러 계정에 대한 연속 비밀번호 대입 시도",
+      "createdAt": "2026-12-07T09:20:58.061Z",
+      "expiresAt": "2026-12-07T10:20:58.061Z"
+    },
+    {
+      "ruleId": "xdr.brute_force.deny",
+      "alertId": "bf-06",
+      "srcip": "198.51.100.44",
+      "srcuser": "user03",
+      "reason": "t1110_rapid_single_source_failures: 짧은 시간 내 동일 출처의 대량 로그인 실패 연속",
+      "createdAt": "2026-12-07T09:20:58.061Z",
+      "expiresAt": "2026-12-07T10:20:58.061Z"
+    },
+    {
+      "ruleId": "xdr.brute_force.deny",
+      "alertId": "bf-07",
+      "srcip": "203.0.113.15",
+      "srcuser": "user04",
+      "reason": "t1110_rapid_single_source_failures: 짧은 시간 내 동일 출처의 대량 로그인 실패 연속",
+      "createdAt": "2026-12-07T09:20:58.061Z",
+      "expiresAt": "2026-12-07T10:20:58.061Z"
+    },
+    {
+      "ruleId": "xdr.brute_force.deny",
+      "alertId": "bf-08",
+      "srcip": "192.0.2.18",
+      "srcuser": "user05",
+      "reason": "t1110_rapid_single_source_failures: 짧은 시간 내 동일 출처의 대량 로그인 실패 연속",
+      "createdAt": "2026-12-07T09:20:58.061Z",
+      "expiresAt": "2026-12-07T10:20:58.061Z"
+    },
+    {
+      "ruleId": "xdr.brute_force.deny",
+      "alertId": "bf-09",
+      "srcip": "198.51.100.8",
+      "srcuser": "user06",
+      "reason": "t1110_password_spraying_multi_account: 여러 계정에 대한 연속 비밀번호 대입 시도",
+      "createdAt": "2026-12-07T09:20:58.061Z",
+      "expiresAt": "2026-12-07T10:20:58.061Z"
+    },
+    {
+      "ruleId": "xdr.brute_force.deny",
+      "alertId": "bf-10",
+      "srcip": "203.0.113.40",
+      "srcuser": "user06",
+      "reason": "t1110_rapid_single_source_failures: 짧은 시간 내 동일 출처의 대량 로그인 실패 연속",
+      "createdAt": "2026-12-07T09:20:58.061Z",
+      "expiresAt": "2026-12-07T10:20:58.061Z"
+    }
+  ]
+}

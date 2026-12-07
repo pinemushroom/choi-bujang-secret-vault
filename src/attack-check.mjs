@@ -1,18 +1,23 @@
 // The student changes this check as each stage adds an attack to the same app.
 // Never return tokens, private keys, real names, or note bodies.
 export async function runAttackChecks(config) {
-  if (!Number.isInteger(config?.step) || config.step < 3) {
-    throw new Error('3단계 공격 점검 설정을 확인해 주세요.');
+  if (!Number.isInteger(config?.step) || config.step < 5) {
+    throw new Error('5단계 공격 점검 설정을 확인해 주세요.');
   }
   let app;
+  let original;
   try {
     app = new URL(config.publicAppUrl);
+    original = new URL(config.originalApiUrl);
   } catch {
-    throw new Error('aleph.config.json의 실제 배포 주소를 먼저 넣어 주세요.');
+    throw new Error('aleph.config.json의 배포 주소와 originalApiUrl을 확인해 주세요.');
   }
   if (app.protocol !== 'https:' || app.username || app.password || app.search || app.hash
       || app.pathname !== '/' || app.hostname.endsWith('.example')) {
     throw new Error('aleph.config.json의 실제 배포 주소를 먼저 넣어 주세요.');
+  }
+  if (original.protocol !== 'https:' || original.search || original.hash) {
+    throw new Error('aleph.config.json의 originalApiUrl은 쿼리 없는 HTTPS 주소여야 합니다.');
   }
 
   const staticRes = await fetch(new URL('/data.json', app), {
@@ -48,6 +53,12 @@ export async function runAttackChecks(config) {
     signal: AbortSignal.timeout(10000),
   });
 
+  const directOriginalRes = await fetch(original, {
+    redirect: 'error',
+    signal: AbortSignal.timeout(10000),
+  });
+  const directBlocked = directOriginalRes.status === 401 || directOriginalRes.status === 403;
+
   return [
     {
       attackId: 'static_data_json_blocked',
@@ -76,6 +87,13 @@ export async function runAttackChecks(config) {
       observed: unauthPost.status === 401
         ? '무로그인 POST /api/memos 요청이 HTTP 401로 거부됨'
         : `무로그인 POST /api/memos 응답 확인 필요 (HTTP ${unauthPost.status})`,
+    },
+    {
+      attackId: 'direct_original_api_rejected',
+      expected: '원본 자료 API(originalApiUrl) 직접 요청이 HTTP 401 또는 403으로 거부됨',
+      observed: directBlocked
+        ? `원본 자료 API 직접 요청이 거부됨 (HTTP ${directOriginalRes.status})`
+        : `원본 자료 API 직접 요청 응답 확인 필요 (HTTP ${directOriginalRes.status})`,
     },
   ];
 }

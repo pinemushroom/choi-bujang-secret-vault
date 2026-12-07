@@ -69,27 +69,34 @@ export default async function handler(req, res) {
     return res.status(401).json({ error: '로그인이 필요합니다.' });
   }
 
+  const verifiedOwnerId = user.userId.toLowerCase();
   const id = extractId(req).toLowerCase();
   if (!UUID_RE.test(id)) {
     return res.status(404).json({ error: '메모를 찾을 수 없습니다.' });
   }
 
-  if (req.method === 'GET') {
-    try {
-      const response = await fetch(
-        `${baseUrl}/rest/v1/memos?select=id,title,body&id=eq.${encodeURIComponent(id)}`,
-        { headers }
-      );
-      if (!response.ok) return res.status(502).json({ error: '메모를 조회하지 못했습니다.' });
-      const rows = await response.json();
-      if (!Array.isArray(rows) || rows.length === 0) {
-        return res.status(404).json({ error: '메모를 찾을 수 없습니다.' });
-      }
-      const row = rows[0];
-      return res.status(200).json({ id: row.id, title: row.title, body: row.body });
-    } catch {
-      return res.status(500).json({ error: '메모 조회 중 서버 오류가 발생했습니다.' });
+  let existing;
+  try {
+    const checkRes = await fetch(
+      `${baseUrl}/rest/v1/memos?select=id,owner_id,title,body&id=eq.${encodeURIComponent(id)}`,
+      { headers }
+    );
+    if (!checkRes.ok) return res.status(502).json({ error: '메모를 조회하지 못했습니다.' });
+    const rows = await checkRes.json();
+    if (!Array.isArray(rows) || rows.length === 0) {
+      return res.status(404).json({ error: '메모를 찾을 수 없습니다.' });
     }
+    existing = rows[0];
+  } catch {
+    return res.status(500).json({ error: '메모 조회 중 서버 오류가 발생했습니다.' });
+  }
+
+  if (typeof existing.owner_id !== 'string' || existing.owner_id.toLowerCase() !== verifiedOwnerId) {
+    return res.status(403).json({ error: '본인 메모만 접근할 수 있습니다.' });
+  }
+
+  if (req.method === 'GET') {
+    return res.status(200).json({ id: existing.id, title: existing.title, body: existing.body });
   }
 
   if (req.method === 'PUT') {
@@ -99,6 +106,13 @@ export default async function handler(req, res) {
     } catch {
       return res.status(400).json({ error: '잘못된 JSON 요청입니다.' });
     }
+
+    if (payload && Object.prototype.hasOwnProperty.call(payload, 'owner_id')) {
+      if (typeof payload.owner_id !== 'string' || payload.owner_id.trim().toLowerCase() !== verifiedOwnerId) {
+        return res.status(403).json({ error: '메모 소유자는 변경할 수 없습니다.' });
+      }
+    }
+
     const updates = {};
     if (typeof payload?.title === 'string') {
       const t = payload.title.trim();
@@ -111,13 +125,14 @@ export default async function handler(req, res) {
     if (!Object.keys(updates).length) {
       return res.status(400).json({ error: '수정할 항목(title 또는 body)이 필요합니다.' });
     }
+
     try {
       const response = await fetch(
-        `${baseUrl}/rest/v1/memos?id=eq.${encodeURIComponent(id)}`,
+        `${baseUrl}/rest/v1/memos?id=eq.${encodeURIComponent(id)}&owner_id=eq.${encodeURIComponent(verifiedOwnerId)}`,
         {
           method: 'PATCH',
           headers: { ...headers, Prefer: 'return=representation' },
-          body: JSON.stringify(updates),
+          body: JSON.stringify({ ...updates, owner_id: verifiedOwnerId }),
         }
       );
       if (!response.ok) return res.status(502).json({ error: '메모를 수정하지 못했습니다.' });
@@ -126,6 +141,9 @@ export default async function handler(req, res) {
         return res.status(404).json({ error: '메모를 찾을 수 없습니다.' });
       }
       const row = rows[0];
+      if (typeof row.owner_id !== 'string' || row.owner_id.toLowerCase() !== verifiedOwnerId) {
+        return res.status(403).json({ error: '소유자 검증에 실패했습니다.' });
+      }
       return res.status(200).json({ id: row.id, title: row.title, body: row.body });
     } catch {
       return res.status(500).json({ error: '메모 수정 중 서버 오류가 발생했습니다.' });
@@ -134,7 +152,7 @@ export default async function handler(req, res) {
 
   try {
     const response = await fetch(
-      `${baseUrl}/rest/v1/memos?id=eq.${encodeURIComponent(id)}`,
+      `${baseUrl}/rest/v1/memos?id=eq.${encodeURIComponent(id)}&owner_id=eq.${encodeURIComponent(verifiedOwnerId)}`,
       {
         method: 'DELETE',
         headers: { ...headers, Prefer: 'return=representation' },

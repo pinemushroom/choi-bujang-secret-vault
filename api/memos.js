@@ -59,15 +59,20 @@ export default async function handler(req, res) {
     return res.status(401).json({ error: '로그인이 필요합니다.' });
   }
 
+  const verifiedOwnerId = user.userId.toLowerCase();
+
   if (req.method === 'GET') {
     try {
       const response = await fetch(
-        `${baseUrl}/rest/v1/memos?select=id,title,body&owner_id=eq.${encodeURIComponent(user.userId)}&order=created_at.asc`,
+        `${baseUrl}/rest/v1/memos?select=id,owner_id,title,body&owner_id=eq.${encodeURIComponent(verifiedOwnerId)}&order=created_at.asc`,
         { headers }
       );
       if (!response.ok) return res.status(502).json({ error: '메모 목록을 읽지 못했습니다.' });
       const rows = await response.json();
-      return res.status(200).json(Array.isArray(rows) ? rows.map(r => ({ id: r.id, title: r.title, body: r.body })) : []);
+      const owned = Array.isArray(rows)
+        ? rows.filter(r => typeof r.owner_id === 'string' && r.owner_id.toLowerCase() === verifiedOwnerId)
+        : [];
+      return res.status(200).json(owned.map(r => ({ id: r.id, title: r.title, body: r.body })));
     } catch {
       return res.status(500).json({ error: '메모 목록 조회 중 서버 오류가 발생했습니다.' });
     }
@@ -98,11 +103,17 @@ export default async function handler(req, res) {
     const response = await fetch(`${baseUrl}/rest/v1/memos`, {
       method: 'POST',
       headers: { ...headers, Prefer: 'return=representation' },
-      body: JSON.stringify({ id, owner_id: user.userId, title, body }),
+      body: JSON.stringify({ id, owner_id: verifiedOwnerId, title, body }),
     });
+    if (response.status === 409) {
+      return res.status(409).json({ error: '이미 존재하는 메모 ID입니다.' });
+    }
     if (!response.ok) return res.status(502).json({ error: '메모를 저장하지 못했습니다.' });
     const created = await response.json();
     const row = Array.isArray(created) ? created[0] : created;
+    if (!row || typeof row.owner_id !== 'string' || row.owner_id.toLowerCase() !== verifiedOwnerId) {
+      return res.status(403).json({ error: '소유자 검증에 실패했습니다.' });
+    }
     return res.status(201).json({ id: row.id, title: row.title, body: row.body });
   } catch {
     return res.status(500).json({ error: '메모 저장 중 서버 오류가 발생했습니다.' });

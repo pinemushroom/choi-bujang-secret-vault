@@ -3,50 +3,247 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BYTE BACK | 격리된 자료실</title>
+  <title>BYTE BACK | 인증된 자료실</title>
   <style>
     :root { color-scheme: dark; font-family: system-ui, sans-serif; }
     body { margin: 0; min-height: 100vh; background: #101a28; color: #ecf4ff; }
     main { max-width: 760px; margin: 0 auto; padding: 44px 22px 64px; }
     .eyebrow { color: #8ad8df; font-size: 14px; font-weight: 700; letter-spacing: .08em; }
-    h1 { margin: 16px 0; font-size: clamp(30px, 7vw, 48px); line-height: 1.2; }
-    p { font-size: 17px; line-height: 1.7; color: #bfd0e5; }
-    .notice { margin: 26px 0; padding: 18px; border: 1px solid #d0a85c; border-radius: 14px; color: #fff3d6; background: #59441d44; }
-    ul { list-style: none; display: grid; gap: 12px; padding: 0; }
+    h1 { margin: 14px 0; font-size: clamp(28px, 6vw, 44px); line-height: 1.2; }
+    h2 { margin: 0 0 12px; font-size: 20px; }
+    p { font-size: 16px; line-height: 1.6; color: #bfd0e5; }
+    .card { margin: 22px 0; padding: 20px; border: 1px solid #3f556e; border-radius: 14px; background: #172536; }
+    .notice { margin: 20px 0; padding: 16px; border: 1px solid #5882a6; border-radius: 12px; color: #dceeff; background: #1d324a; }
+    .error { margin: 14px 0 0; padding: 12px 14px; border: 1px solid #e06c75; border-radius: 10px; color: #ffd6da; background: #59232a88; font-size: 14px; }
+    .hidden { display: none !important; }
+    label { display: block; font-size: 14px; color: #bfd0e5; margin: 10px 0 6px; }
+    input, textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #4d647d; border-radius: 10px; background: #0f1824; color: #ecf4ff; font: inherit; }
+    textarea { min-height: 84px; resize: vertical; }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+    button { padding: 10px 16px; border: 1px solid #5c8bb8; border-radius: 10px; background: #23496d; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+    button.secondary { background: #1f2f42; border-color: #51667c; }
+    button.danger { background: #632732; border-color: #b85c6b; }
+    ul { list-style: none; display: grid; gap: 12px; padding: 0; margin: 18px 0 0; }
     li { border: 1px solid #51667c; border-radius: 14px; padding: 17px 19px; background: #1a2a3d; }
-    strong { display: block; font-size: 18px; margin-bottom: 5px; }
-    li span { color: #bfd0e5; }
+    li strong { display: block; font-size: 18px; margin-bottom: 6px; }
+    li p { margin: 0 0 10px; white-space: pre-wrap; }
+    .meta { font-size: 12px; color: #8da6c2; font-family: monospace; }
   </style>
 </head>
 <body>
   <main>
-    <div class="eyebrow">BYTE BACK · 2단계 자료 격리</div>
-    <h1>격리된 자료실</h1>
-    <p>가상 자료를 정적 파일에서 분리해 서버 API를 통해 학습용 DB에서 읽어 옵니다.</p>
-    <div class="notice">정적 <code>/data.json</code> 노출은 차단되었으나, <code>/api/memos</code> 엔드포인트는 3단계 인증 도입 전까지 공개 상태입니다.</div>
-    <ul id="notes" aria-live="polite"><li>서버 API에서 가상 자료를 불러오는 중입니다.</li></ul>
+    <div class="eyebrow">BYTE BACK · 3단계 실제 로그인 및 인증 API</div>
+    <h1>인증된 자료실</h1>
+    <p>Supabase Auth로 로그인한 사용자만 서버 토큰 검증을 거쳐 가상 메모를 조회·추가·수정·삭제할 수 있습니다.</p>
+
+    <section id="login-box" class="card">
+      <h2>이메일 · 비밀번호 로그인</h2>
+      <form id="login-form">
+        <label for="email">이메일</label>
+        <input id="email" type="email" autocomplete="username" required placeholder="user@example.com">
+        <label for="password">비밀번호</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <div class="row">
+          <button type="submit" id="login-btn">로그인</button>
+        </div>
+      </form>
+      <div id="auth-error" class="error hidden" role="alert"></div>
+    </section>
+
+    <section id="vault-box" class="hidden">
+      <div class="card row" style="justify-content: space-between;">
+        <div>로그인 계정: <strong id="user-email"></strong></div>
+        <button type="button" id="logout-btn" class="secondary">로그아웃</button>
+      </div>
+
+      <div class="card">
+        <h2>새 가상 메모 추가</h2>
+        <form id="create-form">
+          <label for="memo-title">제목</label>
+          <input id="memo-title" type="text" required placeholder="실습용 가상 메모 제목">
+          <label for="memo-body">내용</label>
+          <textarea id="memo-body" required placeholder="실습용 가상 메모 본문"></textarea>
+          <div class="row">
+            <button type="submit">메모 추가</button>
+          </div>
+        </form>
+        <div id="api-status" class="error hidden" role="alert"></div>
+      </div>
+
+      <ul id="notes" aria-live="polite"></ul>
+    </section>
+
+    <div id="logged-out-notice" class="notice">비로그인 상태입니다. 로그인해야 자료실 API에 접근할 수 있습니다.</div>
   </main>
+
   <script type="module">
-    const list = document.querySelector('#notes');
-    try {
-      const response = await fetch('/api/memos', { cache: 'no-store' });
-      if (!response.ok) throw new Error('서버 API에서 자료를 읽을 수 없습니다.');
-      const data = await response.json();
-      if (!Array.isArray(data.notes)) throw new Error('자료 형식이 맞지 않습니다.');
-      list.replaceChildren(...data.notes.map(note => {
-        const item = document.createElement('li');
-        const title = document.createElement('strong');
-        const content = document.createElement('span');
-        title.textContent = note.title;
-        content.textContent = note.content;
-        item.append(title, content);
-        return item;
-      }));
-    } catch (error) {
-      const item = document.createElement('li');
-      item.textContent = error.message;
-      list.replaceChildren(item);
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/+esm';
+
+    const SUPABASE_URL = 'https://txcakhgpootavttdbhgd.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Pccr-GZzpOmCzUno4sWt8A_CCA8VMRz';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    const loginBox = document.querySelector('#login-box');
+    const vaultBox = document.querySelector('#vault-box');
+    const loggedOutNotice = document.querySelector('#logged-out-notice');
+    const authError = document.querySelector('#auth-error');
+    const apiStatus = document.querySelector('#api-status');
+    const userEmailEl = document.querySelector('#user-email');
+    const notesList = document.querySelector('#notes');
+
+    let currentSession = null;
+
+    function showBoxError(el, msg) {
+      if (!msg) { el.textContent = ''; el.classList.add('hidden'); return; }
+      el.textContent = msg;
+      el.classList.remove('hidden');
     }
+
+    function authHeaders() {
+      return {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${currentSession?.access_token || ''}`,
+      };
+    }
+
+    async function loadMemos() {
+      if (!currentSession) return;
+      showBoxError(apiStatus, '');
+      const res = await fetch('/api/memos', { headers: authHeaders(), cache: 'no-store' });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        showBoxError(apiStatus, err.error || `메모 조회 실패 (HTTP ${res.status})`);
+        notesList.replaceChildren();
+        return;
+      }
+      const memos = await res.json();
+      if (!Array.isArray(memos) || memos.length === 0) {
+        const empty = document.createElement('li');
+        empty.textContent = '등록된 가상 메모가 없습니다. 위 양식에서 새 메모를 추가해 보세요.';
+        notesList.replaceChildren(empty);
+        return;
+      }
+      notesList.replaceChildren(...memos.map(renderMemoItem));
+    }
+
+    function renderMemoItem(memo) {
+      const li = document.createElement('li');
+      const titleEl = document.createElement('strong');
+      titleEl.textContent = memo.title;
+      const bodyEl = document.createElement('p');
+      bodyEl.textContent = memo.body;
+      const idEl = document.createElement('div');
+      idEl.className = 'meta';
+      idEl.textContent = `ID: ${memo.id}`;
+
+      const actions = document.createElement('div');
+      actions.className = 'row';
+
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'secondary';
+      editBtn.textContent = '수정';
+      editBtn.addEventListener('click', async () => {
+        const nextTitle = prompt('새 제목을 입력하세요:', memo.title);
+        if (nextTitle === null) return;
+        const nextBody = prompt('새 내용을 입력하세요:', memo.body);
+        if (nextBody === null) return;
+        const res = await fetch(`/api/memos/${encodeURIComponent(memo.id)}`, {
+          method: 'PUT',
+          headers: authHeaders(),
+          body: JSON.stringify({ title: nextTitle, body: nextBody }),
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          showBoxError(apiStatus, err.error || `수정 실패 (HTTP ${res.status})`);
+          return;
+        }
+        await loadMemos();
+      });
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'danger';
+      delBtn.textContent = '삭제';
+      delBtn.addEventListener('click', async () => {
+        const res = await fetch(`/api/memos/${encodeURIComponent(memo.id)}`, {
+          method: 'DELETE',
+          headers: authHeaders(),
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          showBoxError(apiStatus, err.error || `삭제 실패 (HTTP ${res.status})`);
+          return;
+        }
+        await loadMemos();
+      });
+
+      actions.append(editBtn, delBtn);
+      li.append(titleEl, bodyEl, idEl, actions);
+      return li;
+    }
+
+    async function syncSession(session) {
+      currentSession = session;
+      showBoxError(authError, '');
+      showBoxError(apiStatus, '');
+      if (session?.user) {
+        loginBox.classList.add('hidden');
+        loggedOutNotice.classList.add('hidden');
+        vaultBox.classList.remove('hidden');
+        userEmailEl.textContent = session.user.email || session.user.id;
+        await loadMemos();
+      } else {
+        vaultBox.classList.add('hidden');
+        notesList.replaceChildren();
+        loginBox.classList.remove('hidden');
+        loggedOutNotice.classList.remove('hidden');
+      }
+    }
+
+    document.querySelector('#login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showBoxError(authError, '');
+      const email = document.querySelector('#email').value.trim();
+      const password = document.querySelector('#password').value;
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) {
+        showBoxError(authError, `로그인 실패: ${error.message}`);
+        return;
+      }
+      await syncSession(data.session);
+    });
+
+    document.querySelector('#logout-btn').addEventListener('click', async () => {
+      await supabase.auth.signOut();
+      await syncSession(null);
+    });
+
+    document.querySelector('#create-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showBoxError(apiStatus, '');
+      const titleInput = document.querySelector('#memo-title');
+      const bodyInput = document.querySelector('#memo-body');
+      const res = await fetch('/api/memos', {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify({ title: titleInput.value, body: bodyInput.value }),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        showBoxError(apiStatus, err.error || `추가 실패 (HTTP ${res.status})`);
+        return;
+      }
+      titleInput.value = '';
+      bodyInput.value = '';
+      await loadMemos();
+    });
+
+    const { data: { session } } = await supabase.auth.getSession();
+    await syncSession(session);
+    supabase.auth.onAuthStateChange((_event, nextSession) => {
+      syncSession(nextSession);
+    });
   </script>
 </body>
 </html>

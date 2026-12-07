@@ -5,3 +5,4 @@ bundle-notes.json
 node_modules/
 public/aleph.json
 supabase/step2_memos.sql
+supabase/step3_auth_memos.sql

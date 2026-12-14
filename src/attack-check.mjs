@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { createDeviceHandler } from '../api/device.js';
 import { decide } from './decider.mjs';
 import { detect } from './detect.mjs';
 import {
@@ -154,6 +155,62 @@ export async function runAttackChecks(config) {
     && memoRestoreRes.id === TARGET_RESTORE_MEMO_ID
     && memoRestoreRes.owner === TARGET_TEST_ACCOUNT;
 
+  const localManifest = JSON.parse(readFileSync(`${rootDir}/public/manifest.webmanifest`, 'utf8'));
+  const localIndexHtml = readFileSync(`${rootDir}/public/index.html`, 'utf8');
+  const manifestValid = typeof localManifest.name === 'string'
+    && localManifest.name.length > 0
+    && localManifest.start_url === '/'
+    && localIndexHtml.includes('href="/manifest.webmanifest"')
+    && localIndexHtml.includes('오프라인 안내')
+    && !/localStorage\.setItem|sessionStorage\.setItem|document\.cookie\s*=/u.test(localIndexHtml);
+
+  const testRegistryPath = resolve('/tmp', `aleph-check-device-${randomUUID()}.json`);
+  const deviceHandler = createDeviceHandler({
+    registryPath: testRegistryPath,
+    verifyAuth: async (auth) => (auth === 'Bearer valid-student-token'
+      ? { kind: 'student', userId: '11111111-1111-4111-8111-111111111111' }
+      : null),
+  });
+  const invokeDevice = async (method, auth, body) => {
+    let statusCode = 0;
+    let jsonBody = null;
+    const res = {
+      setHeader() {},
+      status(code) { statusCode = code; return this; },
+      json(obj) { jsonBody = obj; return this; },
+    };
+    await deviceHandler({
+      method,
+      headers: {
+        ...(auth ? { authorization: auth } : {}),
+        'x-device-id': '0123456789abcdef',
+      },
+      body,
+    }, res);
+    return { statusCode, jsonBody };
+  };
+  const unauthDevice = await invokeDevice('GET', '', null);
+  const beforeApprove = await invokeDevice('GET', 'Bearer valid-student-token', null);
+  const spoofAttempt = await invokeDevice('POST', 'Bearer valid-student-token', {
+    action: 'approve',
+    deviceRegistered: true,
+  });
+  const afterApprove = await invokeDevice('POST', 'Bearer valid-student-token', {
+    action: 'approve',
+    deviceId: '0123456789abcdef',
+  });
+  const deviceFlowPassed = manifestValid
+    && unauthDevice.statusCode === 401
+    && beforeApprove.statusCode === 200
+    && beforeApprove.jsonBody?.approved === false
+    && beforeApprove.jsonBody?.decider?.decision === 'deny'
+    && beforeApprove.jsonBody?.decider?.reasonCode === 'device_not_registered'
+    && spoofAttempt.statusCode === 403
+    && afterApprove.statusCode === 200
+    && afterApprove.jsonBody?.approved === true
+    && afterApprove.jsonBody?.deviceRegistered === true
+    && afterApprove.jsonBody?.decider?.decision === 'allow';
+
   return [
     {
       attackId: 'no_publishable_key_in_frontend',
@@ -217,6 +274,13 @@ export async function runAttackChecks(config) {
       observed: recoveryChecksPassed
         ? '안전 정책 사본 복원 후 B->A 거부·A->A 허용 유지 및 시험 계정 B 가상 메모 단건 ID·소유자·해시 복원 확인'
         : '복원 사본 또는 해시 검증 확인 필요',
+    },
+    {
+      attackId: 'pwa_manifest_and_device_approval_verified',
+      expected: '설치형 웹앱 manifest·오프라인 안내·비저장소 정책과 서버·판정기 기반 기기 승인 전 거부·승인 후 허용이 동작함',
+      observed: deviceFlowPassed
+        ? 'manifest·오프라인 안내·비저장소 확인 및 승인 전 deny(device_not_registered), 승인 후 allow 확인'
+        : '설치형 웹앱 manifest 또는 서버·판정기 기기 승인 흐름 확인 필요',
     },
   ];
 }

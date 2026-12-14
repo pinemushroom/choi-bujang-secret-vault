@@ -1,29 +1,29 @@
 {
-  "step": 10,
-  "repoUrl": "https://github.com/pinemushroom/choi-bujang-secret-vault",
-  "publicAppUrl": "https://choi-bujang-secret-vault-flax-alpha.vercel.app",
-  "sampleMarker": "SAMPLE_NOTE_1",
-  "judgeIssuer": "https://aleph-judge-production.up.railway.app/defense/judge",
-  "identityProvider": {
-    "issuer": "https://txcakhgpootavttdbhgd.supabase.co/auth/v1",
-    "audience": "authenticated",
-    "jwksUrl": "https://txcakhgpootavttdbhgd.supabase.co/auth/v1/.well-known/jwks.json"
-  },
-  "allowedRoutes": [
-    "GET /notes/:id",
-    "PUT /notes/:id",
-    "DELETE /notes/:id",
-    "GET /api/notes/:id",
-    "PUT /api/notes/:id",
-    "DELETE /api/notes/:id",
-    "GET /api/memos/:id",
-    "PUT /api/memos/:id",
-    "DELETE /api/memos/:id",
-    "GET /notices",
-    "GET /notices/:id",
-    "GET /api/notices",
-    "GET /api/notices/:id"
-  ],
-  "originalApiUrl": "https://txcakhgpootavttdbhgd.supabase.co/rest/v1/memos",
-  "restoreRoute": "POST /api/restore"
+    "step":  11,
+    "repoUrl":  "https://github.com/pinemushroom/choi-bujang-secret-vault",
+    "publicAppUrl":  "https://choi-bujang-secret-vault-flax-alpha.vercel.app",
+    "sampleMarker":  "SAMPLE_NOTE_1",
+    "judgeIssuer":  "https://aleph-judge-production.up.railway.app/defense/judge",
+    "identityProvider":  {
+                             "issuer":  "https://txcakhgpootavttdbhgd.supabase.co/auth/v1",
+                             "audience":  "authenticated",
+                             "jwksUrl":  "https://txcakhgpootavttdbhgd.supabase.co/auth/v1/.well-known/jwks.json"
+                         },
+    "allowedRoutes":  [
+                          "GET /notes/:id",
+                          "PUT /notes/:id",
+                          "DELETE /notes/:id",
+                          "GET /api/notes/:id",
+                          "PUT /api/notes/:id",
+                          "DELETE /api/notes/:id",
+                          "GET /api/memos/:id",
+                          "PUT /api/memos/:id",
+                          "DELETE /api/memos/:id",
+                          "GET /notices",
+                          "GET /notices/:id",
+                          "GET /api/notices",
+                          "GET /api/notices/:id"
+                      ],
+    "originalApiUrl":  "https://txcakhgpootavttdbhgd.supabase.co/rest/v1/memos",
+    "restoreRoute":  "POST /api/restore"
 }

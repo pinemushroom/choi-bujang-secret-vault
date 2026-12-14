@@ -3,7 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BYTE BACK | 인증된 자료실</title>
+  <meta name="theme-color" content="#101a28">
+  <meta name="application-name" content="BYTE BACK 나만의 자료실">
+  <title>BYTE BACK | 나만의 자료실 접속 앱</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <style>
     :root { color-scheme: dark; font-family: system-ui, sans-serif; }
     body { margin: 0; min-height: 100vh; background: #101a28; color: #ecf4ff; }
@@ -13,14 +17,22 @@
     h2 { margin: 0 0 12px; font-size: 20px; }
     p { font-size: 16px; line-height: 1.6; color: #bfd0e5; }
     .card { margin: 22px 0; padding: 20px; border: 1px solid #3f556e; border-radius: 14px; background: #172536; }
-    .notice { margin: 20px 0; padding: 16px; border: 1px solid #5882a6; border-radius: 12px; color: #dceeff; background: #1d324a; }
+    .notice { margin: 16px 0; padding: 14px 16px; border: 1px solid #5882a6; border-radius: 12px; color: #dceeff; background: #1d324a; font-size: 14px; line-height: 1.55; }
+    .notice.warn { border-color: #d99b52; background: #3b2d1c; color: #ffebc7; }
+    .notice.ok { border-color: #49a67a; background: #19382c; color: #d5ffea; }
     .error { margin: 14px 0 0; padding: 12px 14px; border: 1px solid #e06c75; border-radius: 10px; color: #ffd6da; background: #59232a88; font-size: 14px; }
     .hidden { display: none !important; }
+    .status-grid { display: grid; gap: 10px; margin-top: 12px; font-size: 14px; }
+    .status-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; background: #0f1824; border: 1px solid #32465c; flex-wrap: wrap; }
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #263d57; color: #bfe0ff; }
+    .badge.ok { background: #1f5940; color: #c9ffe4; }
+    .badge.pending { background: #5c3d1e; color: #ffe3b8; }
     label { display: block; font-size: 14px; color: #bfd0e5; margin: 10px 0 6px; }
     input, textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #4d647d; border-radius: 10px; background: #0f1824; color: #ecf4ff; font: inherit; }
     textarea { min-height: 84px; resize: vertical; }
     .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
     button { padding: 10px 16px; border: 1px solid #5c8bb8; border-radius: 10px; background: #23496d; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
     button.secondary { background: #1f2f42; border-color: #51667c; }
     button.danger { background: #632732; border-color: #b85c6b; }
     ul { list-style: none; display: grid; gap: 12px; padding: 0; margin: 18px 0 0; }
@@ -32,9 +44,33 @@
 </head>
 <body>
   <main>
-    <div class="eyebrow">BYTE BACK · 5단계 서버 단일 경로 자료실</div>
-    <h1>인증된 자료실</h1>
-    <p>로그인과 모든 가상 메모 조회·추가·수정·삭제 요청이 서버 함수를 통해서만 처리됩니다.</p>
+    <div class="eyebrow">BYTE BACK · 11단계 설치형 접속 웹앱</div>
+    <h1>BYTE BACK 나만의 자료실</h1>
+    <p>설치형 웹앱 설정(manifest)을 갖춘 자기 자료실 접속 화면입니다. 기기 승인 여부는 서버와 판정기가 정하며, 기기 키나 인증 토큰은 브라우저 저장소에 저장하지 않습니다.</p>
+
+    <section id="app-info-card" class="card" aria-label="웹앱 설치 및 오프라인 안내">
+      <h2>접속 앱 상태 · 설치 및 오프라인 안내</h2>
+      <div class="status-grid">
+        <div class="status-row">
+          <span>앱 이름 · 설정(Manifest)</span>
+          <strong id="app-name-label">BYTE BACK 나만의 자료실 (manifest 연결됨)</strong>
+        </div>
+        <div class="status-row">
+          <span>웹앱 설치 표시</span>
+          <span id="install-mode-badge" class="badge">브라우저 탭 실행 중 (설치 가능)</span>
+        </div>
+        <div class="status-row">
+          <span>브라우저 저장소 정책</span>
+          <span class="badge">토큰 · 기기 키 브라우저 저장소 미저장 (메모리 전용)</span>
+        </div>
+      </div>
+      <div id="install-caveat" class="notice">
+        설치 표시(홈 화면 추가·창 모드)는 화면 실행 방식 안내일 뿐이며, <strong>설치 표시만으로 기기 확인이나 접근 승인이 완료되지 않습니다.</strong> 반드시 서버와 판정기의 등록 기기 승인 확인을 거쳐야 합니다.
+      </div>
+      <div id="offline-notice" class="notice" role="status" aria-live="polite">
+        오프라인 안내: 현재 온라인 상태입니다. 네트워크가 끊긴 오프라인 상태에서는 서버 인증과 판정기 기기 승인 확인을 수행할 수 없으므로 보호 자료를 표시하지 않습니다.
+      </div>
+    </section>
 
     <section id="login-box" class="card">
       <h2>이메일 · 비밀번호 로그인</h2>
@@ -48,6 +84,32 @@
         </div>
       </form>
       <div id="auth-error" class="error hidden" role="alert"></div>
+    </section>
+
+    <section id="device-approval-card" class="card" aria-live="polite">
+      <div class="row" style="justify-content: space-between; margin-top: 0;">
+        <h2 style="margin: 0;">기기 승인 상태 (서버 · 판정기 확인)</h2>
+        <span id="device-approval-badge" class="badge pending">미확인 · 승인 전</span>
+      </div>
+      <div class="status-grid">
+        <div class="status-row">
+          <span>서버 확인 기기 ID (공개 식별자)</span>
+          <span id="device-id-label" class="meta">로그인 후 서버에서 확인</span>
+        </div>
+        <div class="status-row">
+          <span>판정기 결정 · 규칙</span>
+          <span id="decider-verdict-label" class="meta">승인 확인 전 (보호 자료 차단)</span>
+        </div>
+      </div>
+      <p id="device-approval-message" style="margin: 12px 0 0; font-size: 14px;">
+        승인 전에는 보호 자료를 표시하지 않습니다. 로그인 후 서버에 기기 승인을 요청하고, 서버와 판정기가 등록 기기로 확인한 뒤에만 기존 자료실을 엽니다.
+      </p>
+      <div id="device-actions" class="row hidden">
+        <button type="button" id="request-approval-btn">서버에 기기 승인 요청</button>
+        <button type="button" id="refresh-approval-btn" class="secondary">승인 상태 다시 확인</button>
+        <button type="button" id="revoke-approval-btn" class="danger hidden">기기 승인 해제</button>
+      </div>
+      <div id="device-error" class="error hidden" role="alert"></div>
     </section>
 
     <section id="vault-box" class="hidden">
@@ -73,37 +135,61 @@
       <ul id="notes" aria-live="polite"></ul>
     </section>
 
-    <div id="logged-out-notice" class="notice">비로그인 상태입니다. 로그인해야 자료실 API에 접근할 수 있습니다.</div>
+    <div id="logged-out-notice" class="notice">비로그인 · 미승인 상태입니다. 로그인과 서버·판정기 기기 승인이 모두 완료되어야 보호 자료가 표시됩니다.</div>
   </main>
 
   <script type="module">
-    const SESSION_KEY = 'bb_vault_session';
+    // 기기 키와 인증 토큰은 브라우저 저장소(localStorage/sessionStorage/cookie)에 절대 저장하지 않습니다.
+    try {
+      sessionStorage.removeItem('bb_vault_session');
+      localStorage.removeItem('bb_vault_session');
+    } catch {}
+
     const loginBox = document.querySelector('#login-box');
     const vaultBox = document.querySelector('#vault-box');
     const loggedOutNotice = document.querySelector('#logged-out-notice');
     const authError = document.querySelector('#auth-error');
     const apiStatus = document.querySelector('#api-status');
+    const deviceError = document.querySelector('#device-error');
     const userEmailEl = document.querySelector('#user-email');
     const notesList = document.querySelector('#notes');
 
-    let currentSession = null;
+    const installModeBadge = document.querySelector('#install-mode-badge');
+    const offlineNotice = document.querySelector('#offline-notice');
+    const deviceApprovalBadge = document.querySelector('#device-approval-badge');
+    const deviceIdLabel = document.querySelector('#device-id-label');
+    const deciderVerdictLabel = document.querySelector('#decider-verdict-label');
+    const deviceApprovalMessage = document.querySelector('#device-approval-message');
+    const deviceActions = document.querySelector('#device-actions');
+    const requestApprovalBtn = document.querySelector('#request-approval-btn');
+    const refreshApprovalBtn = document.querySelector('#refresh-approval-btn');
+    const revokeApprovalBtn = document.querySelector('#revoke-approval-btn');
 
-    function readStoredSession() {
-      try {
-        const raw = sessionStorage.getItem(SESSION_KEY);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        return typeof parsed?.access_token === 'string' && parsed.access_token ? parsed : null;
-      } catch {
-        return null;
-      }
+    function createEphemeralMemorySessionId() {
+      const bytes = new Uint8Array(8);
+      crypto.getRandomValues(bytes);
+      return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
     }
 
-    function writeStoredSession(session) {
-      try {
-        if (session) sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
-        else sessionStorage.removeItem(SESSION_KEY);
-      } catch {}
+    // 메모리 전용 세션 상태 (새로고침/탭 종료 시 사라짐)
+    const ephemeralClientDeviceId = createEphemeralMemorySessionId();
+    let currentSession = null;
+    let currentDeviceState = null;
+
+    function updateInstallAndNetworkStatus() {
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches
+        || window.navigator.standalone === true;
+      installModeBadge.textContent = isStandalone
+        ? '설치형 웹앱 창 실행 중 (기기 확인 별도 필요)'
+        : '브라우저 탭 실행 중 (설치 가능 · 기기 확인 별도 필요)';
+
+      if (navigator.onLine) {
+        offlineNotice.className = 'notice';
+        offlineNotice.textContent = '오프라인 안내: 현재 온라인 상태입니다. 네트워크가 끊긴 오프라인 상태에서는 서버 인증과 판정기 기기 승인 확인을 수행할 수 없으므로 보호 자료를 표시하지 않습니다.';
+      } else {
+        offlineNotice.className = 'notice warn';
+        offlineNotice.textContent = '오프라인 상태 감지됨: 현재 오프라인이므로 서버 인증 및 판정기 기기 승인 확인이 불가능합니다. 연결이 복구될 때까지 보호 자료를 열 수 없습니다.';
+      }
     }
 
     function showBoxError(el, msg) {
@@ -116,11 +202,69 @@
       return {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${currentSession?.access_token || ''}`,
+        'X-Device-Id': ephemeralClientDeviceId,
       };
     }
 
+    function isServerApproved() {
+      return Boolean(
+        currentSession?.access_token
+        && currentDeviceState?.approved === true
+        && currentDeviceState?.deviceRegistered === true
+        && currentDeviceState?.decider?.decision === 'allow'
+      );
+    }
+
+    function renderDeviceApprovalState() {
+      if (!currentSession?.access_token) {
+        deviceApprovalBadge.className = 'badge pending';
+        deviceApprovalBadge.textContent = '미로그인 · 승인 전';
+        deviceIdLabel.textContent = '로그인 후 서버에서 확인';
+        deciderVerdictLabel.textContent = '승인 확인 전 (보호 자료 차단)';
+        deviceApprovalMessage.textContent = '승인 전에는 보호 자료를 표시하지 않습니다. 로그인 후 서버에 기기 승인을 요청하고, 서버와 판정기가 등록 기기로 확인한 뒤에만 기존 자료실을 엽니다.';
+        deviceActions.classList.add('hidden');
+        revokeApprovalBtn.classList.add('hidden');
+        return;
+      }
+
+      deviceActions.classList.remove('hidden');
+
+      if (!currentDeviceState) {
+        deviceApprovalBadge.className = 'badge pending';
+        deviceApprovalBadge.textContent = '서버 확인 중...';
+        deviceIdLabel.textContent = '확인 중...';
+        deciderVerdictLabel.textContent = '판정기 확인 대기';
+        revokeApprovalBtn.classList.add('hidden');
+        return;
+      }
+
+      const approved = isServerApproved();
+      const verdict = currentDeviceState.decider || {};
+      const rulesText = Array.isArray(verdict.ruleIds) ? verdict.ruleIds.join(', ') : '-';
+
+      deviceIdLabel.textContent = currentDeviceState.deviceId || '-';
+      deciderVerdictLabel.textContent = `${verdict.decision || 'deny'} (${verdict.reasonCode || 'unknown'} · ${rulesText})`;
+      deviceApprovalMessage.textContent = currentDeviceState.message || '';
+
+      if (approved) {
+        deviceApprovalBadge.className = 'badge ok';
+        deviceApprovalBadge.textContent = '등록 기기 승인 완료 (판정기 allow)';
+        requestApprovalBtn.classList.add('hidden');
+        revokeApprovalBtn.classList.remove('hidden');
+      } else {
+        deviceApprovalBadge.className = 'badge pending';
+        deviceApprovalBadge.textContent = '미등록 기기 · 승인 필요 (보호 자료 차단)';
+        requestApprovalBtn.classList.remove('hidden');
+        revokeApprovalBtn.classList.add('hidden');
+      }
+    }
+
     async function loadMemos() {
-      if (!currentSession) return;
+      if (!isServerApproved()) {
+        vaultBox.classList.add('hidden');
+        notesList.replaceChildren();
+        return;
+      }
       showBoxError(apiStatus, '');
       const res = await fetch('/api/memos', { headers: authHeaders(), cache: 'no-store' });
       if (res.status === 401) {
@@ -162,6 +306,7 @@
       editBtn.className = 'secondary';
       editBtn.textContent = '수정';
       editBtn.addEventListener('click', async () => {
+        if (!isServerApproved()) return;
         const nextTitle = prompt('새 제목을 입력하세요:', memo.title);
         if (nextTitle === null) return;
         const nextBody = prompt('새 내용을 입력하세요:', memo.body);
@@ -184,6 +329,7 @@
       delBtn.className = 'danger';
       delBtn.textContent = '삭제';
       delBtn.addEventListener('click', async () => {
+        if (!isServerApproved()) return;
         const res = await fetch(`/api/memos/${encodeURIComponent(memo.id)}`, {
           method: 'DELETE',
           headers: authHeaders(),
@@ -201,28 +347,107 @@
       return li;
     }
 
-    async function syncSession(session) {
-      currentSession = session;
-      writeStoredSession(session);
-      showBoxError(authError, '');
-      showBoxError(apiStatus, '');
-      if (session?.access_token) {
-        loginBox.classList.add('hidden');
+    async function applyDeviceResponse(data) {
+      currentDeviceState = data;
+      renderDeviceApprovalState();
+      if (isServerApproved()) {
         loggedOutNotice.classList.add('hidden');
         vaultBox.classList.remove('hidden');
-        userEmailEl.textContent = session.user?.email || session.user?.id || '인증된 사용자';
+        userEmailEl.textContent = currentSession.user?.email || currentSession.user?.id || '인증된 사용자';
         await loadMemos();
       } else {
         vaultBox.classList.add('hidden');
         notesList.replaceChildren();
+        loggedOutNotice.classList.remove('hidden');
+        loggedOutNotice.textContent = '기기 승인 전입니다. 서버와 판정기가 이 기기를 등록 기기로 확인하기 전까지 보호 자료를 표시하지 않습니다.';
+      }
+    }
+
+    async function checkServerDeviceStatus() {
+      if (!currentSession?.access_token) return;
+      showBoxError(deviceError, '');
+      renderDeviceApprovalState();
+      const res = await fetch('/api/device', {
+        method: 'GET',
+        headers: authHeaders(),
+        cache: 'no-store',
+      });
+      if (res.status === 401) {
+        await syncSession(null);
+        showBoxError(authError, '세션이 만료되었습니다. 다시 로그인해 주세요.');
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        showBoxError(deviceError, data.error || `기기 상태 확인 실패 (HTTP ${res.status})`);
+        vaultBox.classList.add('hidden');
+        notesList.replaceChildren();
+        return;
+      }
+      await applyDeviceResponse(data);
+    }
+
+    async function mutateServerDeviceApproval(action) {
+      if (!currentSession?.access_token) return;
+      showBoxError(deviceError, '');
+      requestApprovalBtn.disabled = true;
+      refreshApprovalBtn.disabled = true;
+      revokeApprovalBtn.disabled = true;
+      try {
+        const res = await fetch('/api/device', {
+          method: 'POST',
+          headers: authHeaders(),
+          body: JSON.stringify({ action, deviceId: ephemeralClientDeviceId }),
+        });
+        if (res.status === 401) {
+          await syncSession(null);
+          showBoxError(authError, '세션이 만료되었습니다. 다시 로그인해 주세요.');
+          return;
+        }
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          showBoxError(deviceError, data.error || `기기 승인 처리 실패 (HTTP ${res.status})`);
+          vaultBox.classList.add('hidden');
+          notesList.replaceChildren();
+          return;
+        }
+        await applyDeviceResponse(data);
+      } finally {
+        requestApprovalBtn.disabled = false;
+        refreshApprovalBtn.disabled = false;
+        revokeApprovalBtn.disabled = false;
+      }
+    }
+
+    async function syncSession(session) {
+      currentSession = session;
+      currentDeviceState = null;
+      showBoxError(authError, '');
+      showBoxError(apiStatus, '');
+      showBoxError(deviceError, '');
+      vaultBox.classList.add('hidden');
+      notesList.replaceChildren();
+
+      if (session?.access_token) {
+        loginBox.classList.add('hidden');
+        loggedOutNotice.classList.remove('hidden');
+        loggedOutNotice.textContent = '로그인 완료 — 서버와 판정기의 기기 승인 상태를 확인하고 있습니다.';
+        await checkServerDeviceStatus();
+      } else {
         loginBox.classList.remove('hidden');
         loggedOutNotice.classList.remove('hidden');
+        loggedOutNotice.textContent = '비로그인 · 미승인 상태입니다. 로그인과 서버·판정기 기기 승인이 모두 완료되어야 보호 자료가 표시됩니다.';
+        renderDeviceApprovalState();
       }
     }
 
     document.querySelector('#login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       showBoxError(authError, '');
+      if (!navigator.onLine) {
+        showBoxError(authError, '오프라인 상태에서는 로그인과 기기 승인 확인을 진행할 수 없습니다.');
+        return;
+      }
       const email = document.querySelector('#email').value.trim();
       const password = document.querySelector('#password').value;
       const res = await fetch('/api/login', {
@@ -239,12 +464,32 @@
       await syncSession({ access_token: data.access_token, user: data.user });
     });
 
+    requestApprovalBtn.addEventListener('click', async () => {
+      if (!navigator.onLine) {
+        showBoxError(deviceError, '오프라인 상태에서는 서버에 기기 승인을 요청할 수 없습니다.');
+        return;
+      }
+      await mutateServerDeviceApproval('approve');
+    });
+
+    refreshApprovalBtn.addEventListener('click', async () => {
+      await checkServerDeviceStatus();
+    });
+
+    revokeApprovalBtn.addEventListener('click', async () => {
+      await mutateServerDeviceApproval('revoke');
+    });
+
     document.querySelector('#logout-btn').addEventListener('click', async () => {
       await syncSession(null);
     });
 
     document.querySelector('#create-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!isServerApproved()) {
+        showBoxError(apiStatus, '승인된 기기에서만 메모를 추가할 수 있습니다.');
+        return;
+      }
       showBoxError(apiStatus, '');
       const titleInput = document.querySelector('#memo-title');
       const bodyInput = document.querySelector('#memo-body');
@@ -263,7 +508,10 @@
       await loadMemos();
     });
 
-    await syncSession(readStoredSession());
+    window.addEventListener('online', updateInstallAndNetworkStatus);
+    window.addEventListener('offline', updateInstallAndNetworkStatus);
+    updateInstallAndNetworkStatus();
+    await syncSession(null);
   </script>
 </body>
 </html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="BYTE BACK 나만의 자료실">
+  <rect width="128" height="128" rx="28" fill="#101a28"/>
+  <rect x="10" y="10" width="108" height="108" rx="22" fill="#172536" stroke="#5882a6" stroke-width="4"/>
+  <path d="M64 28L92 40V62C92 80 80 94 64 100C48 94 36 80 36 62V40L64 28Z" fill="#23496d" stroke="#8ad8df" stroke-width="4"/>
+  <path d="M52 63L60 71L77 54" fill="none" stroke="#ecf4ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

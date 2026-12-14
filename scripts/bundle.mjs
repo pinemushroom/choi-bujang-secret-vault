@@ -66,7 +66,7 @@ try {
       || !/^[a-z][a-z0-9_.-]{0,79}$/iu.test(item)) || new Set(policyRules).size !== policyRules.length) {
     fail('src/decider.mjs의 RULE_IDS 이름과 중복을 확인해 주세요.');
   }
-  const commitSummary = git('log', '-1', '--pretty=%s') || `${config.step}단계 저장점`;
+  const commitSummary = `${config.step}단계 저장점`;
   const explanation = typeof notes.explanation === 'string' && notes.explanation.trim().length >= 10
     ? notes.explanation.trim()
     : `${config.step}단계 저장점 (${commitSummary}) — 커밋된 설정과 git 기록 기준 제출 묶음입니다.`;

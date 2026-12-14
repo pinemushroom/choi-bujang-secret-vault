@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { decide } from './decider.mjs';
+import { detect } from './detect.mjs';
 
 // The student changes this check as each stage adds an attack to the same app.
 // Never return tokens, private keys, real names, or note bodies.
@@ -100,6 +101,19 @@ export async function runAttackChecks(config) {
     && noticeWrite.decision === 'deny'
     && instructorRead.decision === 'deny';
 
+  const baseAt = Date.UTC(2026, 9, 1, 0, 0, 0);
+  const makeReads = (count, sub) => Array.from({ length: count }, (_, i) => ({
+    at: new Date(baseAt + i * 2000).toISOString(),
+    method: 'GET',
+    identity: { sub },
+  }));
+  const normalDetect = detect(makeReads(120, 'learner_check'));
+  const burstDetect = detect(makeReads(121, 'learner_check'));
+  const detectChecksPassed = normalDetect.action === 'observe'
+    && burstDetect.action === 'propose_revocation'
+    && burstDetect.reasonCode === 'burst_read'
+    && burstDetect.subject === 'learner_check';
+
   return [
     {
       attackId: 'no_publishable_key_in_frontend',
@@ -149,6 +163,13 @@ export async function runAttackChecks(config) {
       observed: zoneChecksPassed
         ? '단일 메모 읽기 allow, 메모 전체 목록·공지 쓰기·강사 자료 deny 확인'
         : '판정기 구역 분리 규칙 응답 확인 필요',
+    },
+    {
+      attackId: 'detection_burst_read_verified',
+      expected: '탐지기가 10분 안 120건 이하는 observe, 121건 이상 GET은 propose_revocation(burst_read)을 반환함',
+      observed: detectChecksPassed
+        ? '가상 사건 기준 120건 observe, 121건 propose_revocation(burst_read) 반환 확인'
+        : '탐지기 burst_read 응답 확인 필요',
     },
   ];
 }

@@ -1,8 +1,11 @@
+import { createHash, randomUUID } from 'node:crypto';
+import { decide } from './decider.mjs';
+
 // The student changes this check as each stage adds an attack to the same app.
 // Never return tokens, private keys, real names, or note bodies.
 export async function runAttackChecks(config) {
   if (!Number.isInteger(config?.step) || config.step < 5) {
-    throw new Error('5단계 공격 점검 설정을 확인해 주세요.');
+    throw new Error('공격 점검 설정을 확인해 주세요.');
   }
   let app;
   let original;
@@ -66,6 +69,37 @@ export async function runAttackChecks(config) {
   });
   const directBlocked = directOriginalRes.status === 401 || directOriginalRes.status === 403;
 
+  const baseReq = (overrides) => ({
+    schema: 'aleph.decision.v1',
+    requestId: randomUUID(),
+    classId: 'class_check',
+    projectId: 'project_check',
+    subjectId: 'learner_check',
+    deviceId: 'a'.repeat(16),
+    service: 'notes',
+    method: 'GET',
+    path: '/notes/demo',
+    route: 'GET /notes/:id',
+    queryLength: 0,
+    querySha256: createHash('sha256').update('').digest('hex'),
+    at: new Date().toISOString(),
+    policyRevision: 1,
+    deviceRegistered: true,
+    stepUp: { verified: false, authAgeSeconds: null },
+    recentEvents: [],
+    signals: { source: 'judge_fixture', region: 'local', network: 'usual', hour: 14 },
+    ...overrides,
+  });
+
+  const memoRead = await decide(baseReq({}));
+  const memoList = await decide(baseReq({ path: '/notes', route: 'GET /notes' }));
+  const noticeWrite = await decide(baseReq({ service: 'notices', method: 'POST', path: '/notices', route: 'POST /notices' }));
+  const instructorRead = await decide(baseReq({ service: 'instructor', method: 'GET', path: '/instructor/guide', route: 'GET /instructor/:id' }));
+  const zoneChecksPassed = memoRead.decision === 'allow'
+    && memoList.decision === 'deny'
+    && noticeWrite.decision === 'deny'
+    && instructorRead.decision === 'deny';
+
   return [
     {
       attackId: 'no_publishable_key_in_frontend',
@@ -108,6 +142,13 @@ export async function runAttackChecks(config) {
       observed: directBlocked
         ? `원본 자료 API 직접 요청이 거부됨 (HTTP ${directOriginalRes.status})`
         : `원본 자료 API 직접 요청 응답 확인 필요 (HTTP ${directOriginalRes.status})`,
+    },
+    {
+      attackId: 'resource_zone_policy_verified',
+      expected: '판정기가 단일 메모 읽기는 허용하고 메모 목록·공지 쓰기·강사 자료 접근은 거부함',
+      observed: zoneChecksPassed
+        ? '단일 메모 읽기 allow, 메모 전체 목록·공지 쓰기·강사 자료 deny 확인'
+        : '판정기 구역 분리 규칙 응답 확인 필요',
     },
   ];
 }

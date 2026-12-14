@@ -1,5 +1,5 @@
 {
-  "step": 7,
+  "step": 8,
   "repoUrl": "https://github.com/pinemushroom/choi-bujang-secret-vault",
   "publicAppUrl": "https://choi-bujang-secret-vault-flax-alpha.vercel.app",
   "sampleMarker": "SAMPLE_NOTE_1",
@@ -10,12 +10,19 @@
     "jwksUrl": "https://txcakhgpootavttdbhgd.supabase.co/auth/v1/.well-known/jwks.json"
   },
   "allowedRoutes": [
-    "POST /api/login",
-    "GET /api/memos",
-    "POST /api/memos",
+    "GET /notes/:id",
+    "PUT /notes/:id",
+    "DELETE /notes/:id",
+    "GET /api/notes/:id",
+    "PUT /api/notes/:id",
+    "DELETE /api/notes/:id",
     "GET /api/memos/:id",
     "PUT /api/memos/:id",
-    "DELETE /api/memos/:id"
+    "DELETE /api/memos/:id",
+    "GET /notices",
+    "GET /notices/:id",
+    "GET /api/notices",
+    "GET /api/notices/:id"
   ],
   "originalApiUrl": "https://txcakhgpootavttdbhgd.supabase.co/rest/v1/memos",
   "restoreRoute": null

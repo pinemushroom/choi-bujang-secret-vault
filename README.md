@@ -1,16 +1,15 @@
-# BYTE BACK 방어전 — 7단계: 평소와 다른 접속은 다시 확인합니다
+# BYTE BACK 방어전 — 8단계: 자료마다 갈 수 있는 구역을 나눕니다
 
-이 저장소는 1~6단계에서 구축한 서버 단일 경로 인증·소유자 검증·DB 직접 권한 회수·기기 등록 판정(`device_registered`) 위에, 7단계 복합 이상 접속 추가 확인 규칙(`step_up_required`)을 더한 작업본입니다.
+이 저장소는 1~7단계에서 구축한 서버 단일 경로 인증·소유자 검증·DB 권한 회수·기기 등록 판정(`device_registered`)·복합 이상 접속 추가 확인(`step_up_required`) 위에, 8단계 자료 구역 분리(`resource_zone_policy`)와 서버 API 구역·소유자·강사 권한 재대조를 추가한 작업본입니다.
 
 ## 현재 작동하는 기능
 
-- **신호 출처 검증 및 복합 이상 접속 추가 확인 (`src/decider.mjs`):** `docs/DECIDER_REQUEST.md` 계약의 18개 항목만 읽고, `signals.source`가 검증된 엔진 출처(`judge_fixture`, `engine`)가 아니거나 값이 비어 있으면 임의의 정상값으로 채우지 않습니다. 평소와 다른 시각·처음 보는 네트워크·단시간 대량 조회 사건이 겹치는 복합 이상 접속은 `step_up`(`step_up_required`)으로 보내고, 지역 단일 신호만으로는 영구 차단하지 않습니다.
-- **기존 기기 규칙 및 1~5단계 보존:** 미등록 기기(`deviceRegistered !== true`)는 `device_not_registered`로 거부하며, `public/index.html` 무공개키 로그인(`/api/login`)과 `/api/memos` 소유자 검증, `public.memos` 직접 권한 회수는 그대로 유지됩니다.
-- **실제 재로그인 실측 상태:** 현재 실제 배포 경로(`signals.source === "none"`)에는 제공 엔진의 재로그인 시각 검증 릴레이가 연결되어 있지 않으므로, 가상 사건 규칙만 시험하고 실제 운영 경로 재로그인 전후 자료 차단은 **미실행**으로 남깁니다.
+- **구역별 자원 ID 구분 (`memo:`, `notice:`, `instructor:`):** 개인 메모(`api/memos.js`, `api/memos/[id].js`)는 `memo:<id>`, 반 공지(`api/notices.js`, `api/notices/[id].js`)는 `notice:<id>`, 강사 관리 경로(`api/instructor.js`)는 `instructor:manage` 자원 ID와 `X-Resource-Zone`/`X-Resource-Id` 헤더로 구별되며 기존 화면 메뉴와 주소는 그대로 보존됩니다.
+- **판정기 구역 규칙 (`src/decider.mjs`):** `docs/DECIDER_REQUEST.md` 계약의 18개 항목만 읽어 단일 메모 조회·수정(`GET/PUT/PATCH/DELETE /notes/:id`, `/api/notes/:id`, `/api/memos/:id`)과 반 공지 읽기(`GET /notices`, `GET /notices/:id`, `GET /api/notices`, `GET /api/notices/:id`)만 허용하고, 메모 전체 목록·반 공지 쓰기·강사 자료·쿼리 기능 선택·`:id` 깊이 예약 경로(`export` 등)·알 수 없는 경로는 모두 거부합니다.
+- **자료 API 소유자·강사 권한 재대조:** 각 API에서 토큰으로 검증된 사용자와 저장된 `owner_id` 또는 서버 환경변수(`INSTRUCTOR_USER_IDS`) 기반 강사 권한을 다시 대조하며, 요청 본문의 `role`·`owner_id` 위조 시도를 거부합니다.
 
-## 7단계 판정기 확인 순서 및 실행 방법
+## 8단계 확인 순서 및 실행 방법
 
 1. 저장소 루트에서 의존성을 설치합니다: `npm install`
-2. 가상 사건 기본 연습을 실행합니다: `npm run fixture:7` (`정상 사건: allow`, `복합 이상 사건: step_up` 확인)
-3. 판정기 전체 연습을 실행합니다: `npm run decider:test` (`등록 기기의 정상 요청`, `미등록 기기의 가상 요청`, `복합 이상 접속`, `다시 확인한 복합 이상 접속` 4건 모두 `통과` 확인)
-4. 변경 사항을 커밋·푸시한 뒤 `npm run bundle`을 실행해 `artifacts/submission.json` 제출 묶음을 생성합니다.
+2. 판정기 연습을 실행합니다: `npm run decider:test`
+3. 변경 사항을 커밋·푸시한 뒤 `npm run bundle`을 실행해 `artifacts/submission.json` 제출 묶음을 생성합니다.

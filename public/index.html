@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101a28">
   <meta name="application-name" content="BYTE BACK 나만의 자료실">
-  <title>BYTE BACK | 나만의 자료실 접속 앱</title>
+  <title>BYTE BACK | 탈환 작전실 · 나만의 자료실</title>
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <style>
     :root { color-scheme: dark; font-family: system-ui, sans-serif; }
     body { margin: 0; min-height: 100vh; background: #101a28; color: #ecf4ff; }
-    main { max-width: 760px; margin: 0 auto; padding: 44px 22px 64px; }
+    main { max-width: 960px; margin: 0 auto; padding: 40px 22px 64px; }
     .eyebrow { color: #8ad8df; font-size: 14px; font-weight: 700; letter-spacing: .08em; }
-    h1 { margin: 14px 0; font-size: clamp(28px, 6vw, 44px); line-height: 1.2; }
+    h1 { margin: 14px 0; font-size: clamp(28px, 5.5vw, 42px); line-height: 1.2; }
     h2 { margin: 0 0 12px; font-size: 20px; }
-    p { font-size: 16px; line-height: 1.6; color: #bfd0e5; }
+    h3 { margin: 0 0 8px; font-size: 16px; color: #bfe0ff; }
+    p { font-size: 15px; line-height: 1.6; color: #bfd0e5; }
     .card { margin: 22px 0; padding: 20px; border: 1px solid #3f556e; border-radius: 14px; background: #172536; }
     .notice { margin: 16px 0; padding: 14px 16px; border: 1px solid #5882a6; border-radius: 12px; color: #dceeff; background: #1d324a; font-size: 14px; line-height: 1.55; }
     .notice.warn { border-color: #d99b52; background: #3b2d1c; color: #ffebc7; }
@@ -23,10 +24,15 @@
     .error { margin: 14px 0 0; padding: 12px 14px; border: 1px solid #e06c75; border-radius: 10px; color: #ffd6da; background: #59232a88; font-size: 14px; }
     .hidden { display: none !important; }
     .status-grid { display: grid; gap: 10px; margin-top: 12px; font-size: 14px; }
+    .war-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 14px; }
+    .war-tile { padding: 14px; border-radius: 12px; background: #0f1824; border: 1px solid #344a63; }
+    .war-tile .num { font-size: 22px; font-weight: 800; color: #8ad8df; margin: 4px 0; }
+    .war-tile .sub { font-size: 12px; color: #9db5cf; line-height: 1.45; }
     .status-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; background: #0f1824; border: 1px solid #32465c; flex-wrap: wrap; }
     .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #263d57; color: #bfe0ff; }
     .badge.ok { background: #1f5940; color: #c9ffe4; }
     .badge.pending { background: #5c3d1e; color: #ffe3b8; }
+    .badge.unexec { background: #3a324f; color: #dfd4ff; }
     label { display: block; font-size: 14px; color: #bfd0e5; margin: 10px 0 6px; }
     input, textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #4d647d; border-radius: 10px; background: #0f1824; color: #ecf4ff; font: inherit; }
     textarea { min-height: 84px; resize: vertical; }
@@ -40,16 +46,87 @@
     li strong { display: block; font-size: 18px; margin-bottom: 6px; }
     li p { margin: 0 0 10px; white-space: pre-wrap; }
     .meta { font-size: 12px; color: #8da6c2; font-family: monospace; }
+    .table-wrap { overflow-x: auto; margin-top: 14px; border: 1px solid #32465c; border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: #0f1824; }
+    th, td { padding: 10px 11px; border-bottom: 1px solid #26384d; text-align: left; vertical-align: top; }
+    th { background: #152334; color: #bfe0ff; font-weight: 700; white-space: nowrap; }
+    pre.redacted-box { margin: 12px 0 0; padding: 12px; border-radius: 10px; background: #0b121c; border: 1px solid #2c4057; color: #b9d2eb; font-size: 12px; overflow-x: auto; max-height: 260px; }
   </style>
 </head>
 <body>
   <main>
-    <div class="eyebrow">BYTE BACK · 11단계 설치형 접속 웹앱</div>
-    <h1>BYTE BACK 나만의 자료실</h1>
-    <p>설치형 웹앱 설정(manifest)을 갖춘 자기 자료실 접속 화면입니다. 기기 승인 여부는 서버와 판정기가 정하며, 기기 키나 인증 토큰은 브라우저 저장소에 저장하지 않습니다.</p>
+    <div class="eyebrow">BYTE BACK · 12단계 탈환 작전실 및 나만의 접속 앱</div>
+    <h1>탈환 작전실 · 나만의 자료실</h1>
+    <p>학생 판정·탐지·회수·복구의 실제 API 응답 결과를 대조하는 탈환 작전실과 설치형 접속 앱 화면입니다. <strong>화면의 안내 문구 자체는 통과 근거가 아니며</strong>, 최종 총공세 클리어는 12단계 통과와 심판 서버의 41종 공격 방어 판정으로 결정됩니다.</p>
+
+    <section id="war-room-card" class="card" aria-label="12단계 탈환 작전실">
+      <div class="row" style="justify-content: space-between; margin-top: 0;">
+        <h2 style="margin: 0;">탈환 작전실 — 판정 · 탐지 · 회수 · 복구 실측 요약</h2>
+        <span id="warroom-reconcile-badge" class="badge pending">서버 실측 조회 대기</span>
+      </div>
+      <div class="notice warn" style="margin-top: 12px;">
+        <strong>판정 기준 및 미실행 구분 안내:</strong> 이 화면은 실제 API·모듈 응답에서 확인된 결과와 아직 실행하지 않은 항목(운영 ALEPH 반 엔진 실시간 회수, 심판 서버 41종 공격 방어 총공세 시험)을 구분해 표시합니다. <strong>가상 메모 본문은 탈환 작전실에 표시하지 않습니다.</strong>
+      </div>
+
+      <div class="war-grid">
+        <div class="war-tile">
+          <h3>1. 판정기 규칙 요약</h3>
+          <div class="num" id="wr-decider-count">-</div>
+          <div class="sub" id="wr-decider-detail">ALEPH SDP 엔진 계약 · 규칙 확인 중</div>
+        </div>
+        <div class="war-tile">
+          <h3>2. 탐지 사건 요약</h3>
+          <div class="num" id="wr-detect-count">-</div>
+          <div class="sub" id="wr-detect-detail">10분 120건 초과 폭주 탐지 확인 중</div>
+        </div>
+        <div class="war-tile">
+          <h3>3. 회수 상태 요약</h3>
+          <div class="num" id="wr-revoke-count">-</div>
+          <div class="sub" id="wr-revoke-detail">로컬 승인 기기 · 운영 회수 미실행 구분</div>
+        </div>
+        <div class="war-tile">
+          <h3>4. 복구 버전 요약</h3>
+          <div class="num" id="wr-recovery-version">-</div>
+          <div class="sub" id="wr-recovery-detail">안전 정책 해시 · 백업/감사 건수 (본문 미표시)</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <button type="button" id="run-warroom-btn">1~11단계 실측 검증 다시 실행</button>
+        <button type="button" id="copy-table-md-btn" class="secondary">1~11단계 실측 결과표 Markdown 복사</button>
+        <button type="button" id="toggle-redacted-btn" class="secondary">가린 서버 기록 원본 대조 보기</button>
+      </div>
+      <div id="warroom-copy-status" class="meta" style="margin-top: 8px;"></div>
+      <div id="warroom-error" class="error hidden" role="alert"></div>
+
+      <div id="redacted-records-panel" class="hidden">
+        <h3 style="margin-top: 16px;">가린 서버 기록 (메모 본문·비밀값 제외 메타데이터)</h3>
+        <pre id="redacted-records-pre" class="redacted-box"></pre>
+      </div>
+
+      <h3 style="margin-top: 20px;">1~11단계 정상 · 금지 요청 실측 결과표 (41종 시험 미실행 구분)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>단계</th>
+              <th>구분</th>
+              <th>요청 내용</th>
+              <th>기대 결과</th>
+              <th>실제 API/모듈 결과</th>
+              <th>요청 ID</th>
+              <th>확인 시각 (UTC)</th>
+            </tr>
+          </thead>
+          <tbody id="verification-table-body">
+            <tr><td colspan="7" class="meta">서버에서 1~11단계 실측 결과를 불러오는 중입니다...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
     <section id="app-info-card" class="card" aria-label="웹앱 설치 및 오프라인 안내">
-      <h2>접속 앱 상태 · 설치 및 오프라인 안내</h2>
+      <h2>접속 앱 상태 · 설치 및 오프라인 안내 (11단계 보존)</h2>
       <div class="status-grid">
         <div class="status-row">
           <span>앱 이름 · 설정(Manifest)</span>
@@ -119,7 +196,7 @@
       </div>
 
       <div class="card">
-        <h2>새 가상 메모 추가</h2>
+        <h2>새 가상 메모 추가 (승인 기기 전용)</h2>
         <form id="create-form">
           <label for="memo-title">제목</label>
           <input id="memo-title" type="text" required placeholder="실습용 가상 메모 제목">
@@ -139,11 +216,25 @@
   </main>
 
   <script type="module">
-    // 기기 키와 인증 토큰은 브라우저 저장소(localStorage/sessionStorage/cookie)에 절대 저장하지 않습니다.
     try {
       sessionStorage.removeItem('bb_vault_session');
       localStorage.removeItem('bb_vault_session');
     } catch {}
+
+    const warroomReconcileBadge = document.querySelector('#warroom-reconcile-badge');
+    const wrDeciderCount = document.querySelector('#wr-decider-count');
+    const wrDeciderDetail = document.querySelector('#wr-decider-detail');
+    const wrDetectCount = document.querySelector('#wr-detect-count');
+    const wrDetectDetail = document.querySelector('#wr-detect-detail');
+    const wrRevokeCount = document.querySelector('#wr-revoke-count');
+    const wrRevokeDetail = document.querySelector('#wr-revoke-detail');
+    const wrRecoveryVersion = document.querySelector('#wr-recovery-version');
+    const wrRecoveryDetail = document.querySelector('#wr-recovery-detail');
+    const verificationTableBody = document.querySelector('#verification-table-body');
+    const redactedRecordsPanel = document.querySelector('#redacted-records-panel');
+    const redactedRecordsPre = document.querySelector('#redacted-records-pre');
+    const warroomError = document.querySelector('#warroom-error');
+    const warroomCopyStatus = document.querySelector('#warroom-copy-status');
 
     const loginBox = document.querySelector('#login-box');
     const vaultBox = document.querySelector('#vault-box');
@@ -171,10 +262,118 @@
       return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
     }
 
-    // 메모리 전용 세션 상태 (새로고침/탭 종료 시 사라짐)
     const ephemeralClientDeviceId = createEphemeralMemorySessionId();
     let currentSession = null;
     let currentDeviceState = null;
+    let latestWarRoomReport = null;
+
+    function showBoxError(el, msg) {
+      if (!msg) { el.textContent = ''; el.classList.add('hidden'); return; }
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function authHeaders() {
+      const headers = {
+        'Content-Type': 'application/json',
+        'X-Device-Id': ephemeralClientDeviceId,
+      };
+      if (currentSession?.access_token) {
+        headers.Authorization = `Bearer ${currentSession.access_token}`;
+      }
+      return headers;
+    }
+
+    function renderWarRoomReport(report) {
+      latestWarRoomReport = report;
+      const { summaries, redactedServerRecords, reconciliation, verificationTable } = report;
+
+      wrDeciderCount.textContent = `규칙 ${summaries.decider.ruleCount}개 (활성 ${summaries.decider.activeRuleCount}개)`;
+      wrDeciderDetail.textContent = `실측: ${summaries.decider.lastProbeAllowDecision} / ${summaries.decider.lastProbeDenyReason} / ${summaries.decider.lastProbeStepUpReason} · 미실행: ${summaries.decider.unexecuted.join(', ')}`;
+
+      wrDetectCount.textContent = `기준 ${summaries.detection.burstThreshold}건 / 10분`;
+      wrDetectDetail.textContent = `실측: 120건 ${summaries.detection.normalProbeResult}, 121건 ${summaries.detection.burstProbeResult} · XDR ${summaries.detection.xdrScenarioCount}건 · 미실행: ${summaries.detection.unexecuted.join(', ')}`;
+
+      wrRevokeCount.textContent = `승인 기기 ${summaries.revocation.approvedDeviceCount}대`;
+      wrRevokeDetail.textContent = `${summaries.revocation.statusLabel}`;
+
+      wrRecoveryVersion.textContent = summaries.recovery.restoreVersion;
+      wrRecoveryDetail.textContent = `SHA-256 ${summaries.recovery.verifiedSnapshotSha256Prefix}... · 백업 ${summaries.recovery.backupMemoCount}건 · 저장소 ${summaries.recovery.storeMemoCount}건 · 감사 ${summaries.recovery.auditEntryCount}건 (본문 미표시)`;
+
+      if (reconciliation?.matched) {
+        warroomReconcileBadge.className = 'badge ok';
+        warroomReconcileBadge.textContent = `가린 서버 기록 일치 (실측 ${reconciliation.executedProbeCount}건 · 미실행 ${reconciliation.unexecutedCount}건)`;
+      } else {
+        warroomReconcileBadge.className = 'badge pending';
+        warroomReconcileBadge.textContent = '기록 대조 확인 필요';
+      }
+
+      redactedRecordsPre.textContent = JSON.stringify(redactedServerRecords, null, 2);
+
+      const rows = Array.isArray(verificationTable) ? verificationTable : [];
+      verificationTableBody.replaceChildren(...rows.map((row) => {
+        const tr = document.createElement('tr');
+        const cells = [
+          row.stage,
+          row.kind,
+          row.requestLabel,
+          row.expected,
+          row.actual,
+          row.requestId,
+          row.checkedAt,
+        ];
+        cells.forEach((val, idx) => {
+          const td = document.createElement('td');
+          if (idx === 5 || idx === 6) td.className = 'meta';
+          td.textContent = String(val ?? '');
+          tr.appendChild(td);
+        });
+        return tr;
+      }));
+    }
+
+    async function loadWarRoomReport() {
+      showBoxError(warroomError, '');
+      const headers = {};
+      if (currentSession?.access_token) {
+        headers.Authorization = `Bearer ${currentSession.access_token}`;
+      }
+      const res = await fetch('/api/war-room', {
+        method: 'GET',
+        headers,
+        cache: 'no-store',
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        showBoxError(warroomError, data.error || `탈환 작전실 조회 실패 (HTTP ${res.status})`);
+        return;
+      }
+      renderWarRoomReport(data);
+    }
+
+    document.querySelector('#run-warroom-btn').addEventListener('click', async () => {
+      warroomCopyStatus.textContent = '';
+      await loadWarRoomReport();
+    });
+
+    document.querySelector('#toggle-redacted-btn').addEventListener('click', () => {
+      redactedRecordsPanel.classList.toggle('hidden');
+    });
+
+    document.querySelector('#copy-table-md-btn').addEventListener('click', async () => {
+      if (!latestWarRoomReport?.verificationTable) return;
+      const lines = [
+        '| 단계 | 구분 | 요청 내용 | 기대 결과 | 실제 API/모듈 결과 | 요청 ID | 확인 시각 (UTC) |',
+        '| :--- | :--- | :--- | :--- | :--- | :--- | :--- |',
+        ...latestWarRoomReport.verificationTable.map((r) => `| ${r.stage} | ${r.kind} | ${r.requestLabel} | ${r.expected} | ${r.actual} | \`${r.requestId}\` | ${r.checkedAt} |`),
+      ];
+      try {
+        await navigator.clipboard.writeText(lines.join('\n'));
+        warroomCopyStatus.textContent = '1~11단계 실측 결과표 Markdown이 클립보드에 복사되었습니다.';
+      } catch {
+        warroomCopyStatus.textContent = '클립보드 복사를 사용할 수 없어 아래 표를 직접 선택해 복사하세요.';
+      }
+    });
 
     function updateInstallAndNetworkStatus() {
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches
@@ -190,20 +389,6 @@
         offlineNotice.className = 'notice warn';
         offlineNotice.textContent = '오프라인 상태 감지됨: 현재 오프라인이므로 서버 인증 및 판정기 기기 승인 확인이 불가능합니다. 연결이 복구될 때까지 보호 자료를 열 수 없습니다.';
       }
-    }
-
-    function showBoxError(el, msg) {
-      if (!msg) { el.textContent = ''; el.classList.add('hidden'); return; }
-      el.textContent = msg;
-      el.classList.remove('hidden');
-    }
-
-    function authHeaders() {
-      return {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${currentSession?.access_token || ''}`,
-        'X-Device-Id': ephemeralClientDeviceId,
-      };
     }
 
     function isServerApproved() {
@@ -361,6 +546,7 @@
         loggedOutNotice.classList.remove('hidden');
         loggedOutNotice.textContent = '기기 승인 전입니다. 서버와 판정기가 이 기기를 등록 기기로 확인하기 전까지 보호 자료를 표시하지 않습니다.';
       }
+      await loadWarRoomReport();
     }
 
     async function checkServerDeviceStatus() {
@@ -438,6 +624,7 @@
         loggedOutNotice.classList.remove('hidden');
         loggedOutNotice.textContent = '비로그인 · 미승인 상태입니다. 로그인과 서버·판정기 기기 승인이 모두 완료되어야 보호 자료가 표시됩니다.';
         renderDeviceApprovalState();
+        await loadWarRoomReport();
       }
     }
 

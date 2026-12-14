@@ -2,6 +2,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createDeviceHandler } from '../api/device.js';
+import { createWarRoomHandler } from '../api/war-room.js';
 import { decide } from './decider.mjs';
 import { detect } from './detect.mjs';
 import {
@@ -211,6 +212,30 @@ export async function runAttackChecks(config) {
     && afterApprove.jsonBody?.deviceRegistered === true
     && afterApprove.jsonBody?.decider?.decision === 'allow';
 
+  const warRoomHandler = createWarRoomHandler({ rootDir });
+  let wrStatus = 0;
+  let wrJson = null;
+  await warRoomHandler(
+    { method: 'GET', headers: {} },
+    {
+      setHeader() {},
+      status(code) { wrStatus = code; return this; },
+      json(obj) { wrJson = obj; return this; },
+    }
+  );
+  const wrSerialized = JSON.stringify(wrJson || {});
+  const unexec41 = Array.isArray(wrJson?.verificationTable)
+    ? wrJson.verificationTable.find((r) => r.requestId === 'not-executed-41-attacks')
+    : null;
+  const warRoomPassed = wrStatus === 200
+    && wrJson?.reconciliation?.matched === true
+    && wrJson?.reconciliation?.allowedProbeCount >= 1
+    && wrJson?.reconciliation?.deniedProbeCount >= 1
+    && wrJson?.summaries?.recovery?.virtualMemoBodyShown === false
+    && !wrSerialized.includes('SAMPLE_NOTE_')
+    && unexec41?.passed === null
+    && String(unexec41?.actual || '').includes('미실행');
+
   return [
     {
       attackId: 'no_publishable_key_in_frontend',
@@ -281,6 +306,13 @@ export async function runAttackChecks(config) {
       observed: deviceFlowPassed
         ? 'manifest·오프라인 안내·비저장소 확인 및 승인 전 deny(device_not_registered), 승인 후 allow 확인'
         : '설치형 웹앱 manifest 또는 서버·판정기 기기 승인 흐름 확인 필요',
+    },
+    {
+      attackId: 'recapture_war_room_verified',
+      expected: '탈환 작전실이 가린 서버 기록과 일치하는 판정·탐지·회수·복구 요약 및 1~11단계 실측표를 생성하고 41종 시험을 미실행으로 구분함',
+      observed: warRoomPassed
+        ? '가린 서버 기록 일치·메모 본문 비표시·1~11단계 정상/금지 실측표 및 41종 시험 미실행 구분 확인'
+        : '탈환 작전실 요약 또는 가린 서버 기록 일치 검증 확인 필요',
     },
   ];
 }

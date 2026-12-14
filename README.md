@@ -1,34 +1,49 @@
-# BYTE BACK 방어전 — 11단계: 나만의 접속 앱을 완성합니다
+# BYTE BACK 방어전 — 12단계: 탈환 작전실을 완성합니다
 
-이 저장소는 1~10단계에서 구축한 서버 단일 경로 인증·소유자 검증·DB 권한 회수·기기 등록 판정(`device_registered`)·복합 이상 접속 추가 확인(`step_up_required`)·자료 구역 분리(`resource_zone_policy`)·조회 폭주 탐지(`burst_read`)·사전 백업 검증 및 단건 복원(`POST /api/restore`) 위에, 11단계 설치형 웹앱 설정(`manifest.webmanifest`)과 서버·판정기 기반 기기 승인 화면(`POST /api/device`)을 추가한 작업본입니다.
+이 저장소는 기준 커밋 `fb80d2b76d32da4480e4bd767770da387eae408d`(`11단계 저장점`)을 검사한 뒤, 1~11단계의 모든 방어 기능 위에 **12단계 탈환 작전실(`api/war-room.js`, `src/war-room.mjs`, `scripts/war-room-report.mjs`, `public/index.html`)**을 완성한 최종 방어전 저장소입니다.
 
-## 11단계 접속 앱 및 기기 승인 구조
+> **판정 기준 안내:** 화면의 요약·안내 문구는 통과 근거가 아니며, 최종 총공세 클리어는 **12단계 통과**와 심판 서버의 **41종 공격 방어 판정**으로 결정됩니다.
 
-- **설치형 웹앱 설정 (`public/manifest.webmanifest`, `public/icon.svg`, `public/index.html`):**
-  - 앱 이름(`BYTE BACK 나만의 자료실`), `start_url`, `display: standalone`, 오프라인 안내 및 실시간 네트워크 상태 표시를 포함합니다.
-  - 웹앱 설치 표시만으로는 기기 확인이 완료되지 않으며, 별도의 외부 접속 프로그램을 만들거나 설치하지 않습니다.
-- **서버 · 판정기 기반 기기 승인 흐름 (`api/device.js` + `src/decider.mjs`):**
-  - **브라우저 저장소 미사용:** 기기 개인키와 인증 토큰은 `localStorage`·`sessionStorage`·쿠키에 저장하지 않고 활성 탭의 메모리에서만 유지합니다.
-  - **승인 전 보호 자료 비표시:** 로그인 직후에도 서버와 판정기(`src/decider.mjs`)가 `device_not_registered`(`deny`)를 반환하는 동안에는 보호 자료 영역을 숨기고 메모를 조회·표시하지 않습니다.
-  - **서버 등록 및 판정기 확인 후 열람:** 사용자가 **「서버에 기기 승인 요청」**(`POST /api/device`)을 실행해 서버에 공개 기기 ID(16자리 16진수)가 등록되고 `src/decider.mjs`의 `decide()`가 `allow`를 반환한 뒤에만 기존 자료실 화면과 `/api/memos` 목록을 엽니다.
+---
 
-## 10단계 복구 순서 (보존)
+## 학생 구현 몫과 제공 엔진 출처 구분
 
-1. **복원 전 안전 정책 사본 다시 읽기 및 해시·버전 검증:**
-   - 복원을 실행하기 전에 검증된 안전 정책 사본(`recovery/safe-policy.snapshot.json`)과 확인용 해시 파일(`recovery/safe-policy.sha256`)을 다시 읽어 정책 버전(`safe-policy-v1-step9`)과 SHA-256 해시 일치 여부를 검증합니다.
-   - **중단 분기 (사본 부재 또는 검증 실패 시 복원하지 않음):** 안전 정책 사본 파일(`recovery/safe-policy.snapshot.json`)이나 해시 파일(`recovery/safe-policy.sha256`)이 **없거나**, 다시 계산한 해시·버전 검증에 **실패하면 복원을 즉시 멈추고(중단하고) 복원하지 않습니다.** 실제 운영 정책(`src/decider.mjs`, `aleph.config.json`)은 건드리지 않습니다.
-2. **복원할 버전과 지정 메모 한 건 미리보기 (실행 전 확인):**
-   - 사본 해시와 버전 검증을 통과하면 실제 복원을 반영하기 전에 백업 버전(`private-virtual-backup-v1` / `safe-policy-v1-step9`)과 복원 대상인 시험 계정 B(`account_b`)의 가상 메모 **한 건**(`b0000000-0000-4000-8000-000000000002`, 내용 SHA-256 해시 대조 대상)만 바뀔 항목으로 먼저 출력해 확인합니다.
-   - 정책 규칙 변경(`resource_zone_policy.memo_item` 등 모든 접근·서비스 규칙)은 복원 범위와 미리보기에서 제외합니다.
-3. **지정 메모 한 건 복원 및 다른 메모·규칙·감사 기록 보존 실행:**
-   - **복원 범위 (지정 메모 한 건만 복원):** 비공개 가상 메모 사본(`recovery/private-memos-backup.json`)에서 시험 계정 B(`account_b`)의 지정 가상 메모 **한 건**(`b0000000-0000-4000-8000-000000000002`)만 ID·소유자·내용 SHA-256 해시를 대조해 `POST /api/restore`로 복원합니다. `resource_zone_policy.memo_item` 규칙 변경은 복원 범위에서 제외합니다.
-   - **보존 대상 (변경·삭제 금지):** 지정 메모 한 건 밖의 **다른 모든 메모, 모든 서비스·접근 규칙(`resource_zone_policy.memo_item` 포함), 그리고 감사 기록(`recovery/audit-log.jsonl`)은 수정하거나 삭제하지 않고 그대로 보존**합니다.
+| 구분 | 출처 | 담당 파일 및 역할 |
+| :--- | :--- | :--- |
+| **제공 엔진 · 플랫폼** | **ALEPH SDP 엔진** (`aleph.decision.v1` 계약 `docs/DECIDER_REQUEST.md`, 가상 사건 계약 `docs/DETECT_EVENTS.md`, 운영 신원 확인·심판 서버 `judgeIssuer`, XDR 픽스처 `xdr/`) | 요청·사건 스키마 계약 정의, 운영 반 엔진 릴레이·심판 채점 |
+| **학생 판정기** | 학생 구현 | `src/decider.mjs` (`device_registered`, `step_up_required`, `resource_zone_policy` 규칙 판정) |
+| **학생 탐지 규칙** | 학생 구현 | `src/detect.mjs` (10분 윈도우 내 120건 초과 GET 조회 폭주 탐지 `burst_read` -> `propose_revocation`) |
+| **나만의 접속 앱** | 학생 구현 | `public/manifest.webmanifest`, `public/icon.svg`, `public/index.html`, `api/device.js` (설치형 웹앱 설정, 오프라인 안내, 브라우저 저장소 미사용 기기 승인 흐름) |
+| **학생 자료실 API** | 학생 구현 | `api/login.js`, `api/memos.js`, `api/memos/[id].js`, `api/notices.js`, `api/notices/[id].js`, `api/instructor.js`, `api/restore.js`, `src/verify-login.mjs` |
+| **복구 · 탈환 작전실** | 학생 구현 | `src/recovery.mjs`, `scripts/recovery-tool.mjs`, `src/war-room.mjs`, `api/war-room.js`, `scripts/war-room-report.mjs` (가상 메모 본문 비표시, 가린 서버 기록 대조, 1~11단계 실측 결과표, 41종 시험 미실행 구분) |
 
-## 다시 실행하는 방법 (1~11단계 검증 순서)
+---
 
-1. **의존성 설치 (1단계 기준):** `npm install`
-2. **판정기 기기·구역·추가 확인 정상/거부 요청 실행 (6~8단계):** `npm run decider:test` 및 `npm run fixture:7`
-3. **조회 폭주 탐지기 정상/의심 사건 실행 (9단계):** `npm run detect:test`
-4. **사본 검증·단건 복원·감사 이력 보존 확인 (10단계):** `node scripts/recovery-tool.mjs`
-5. **실배포 공개 키 제거·정적 `/data.json` 차단·무로그인/위조 토큰 거부·원본 DB API 차단·판정기/탐지기/복원/기기 승인 웹앱 자기 점검 (1~11단계):** `npm run bundle`
-6. **미실행 항목 안내:** 실제 운영 심판/엔진의 라이브 계정 A·B 토큰을 사용한 배포 엔드포인트 왕복 시험 및 반 엔진 실시간 회수 집행은 로컬 환경에 운영 비밀 토큰이 없으므로 **미실행** 상태로 유지합니다.
+## 설치 · 실행 · 중지 · 복구 안내 (재현 순서)
+
+### 1. 설치 (Install)
+1. 저장소를 새로 복제하고 공식 의존성을 설치합니다:
+
+    git clone https://[github.com/pinemushroom/choi-bujang-secret-vault.git](https://github.com/pinemushroom/choi-bujang-secret-vault.git)
+    cd choi-bujang-secret-vault
+    npm install
+
+2. **비밀값 관리 원칙:** `SUPABASE_SECRET_KEY`, `SUPABASE_URL`, `INSTRUCTOR_USER_IDS`, 로그인 토큰, 기기 개인키는 코드·Git·`README.md`·제출 묶음에 포장하지 않으며, 배포 환경(Vercel 프로젝트 설정의 비밀 환경변수 입력란)에만 등록합니다.
+
+### 2. 실행 및 재현 검증 순서 (Run & Reproduce)
+1. **정적 빌드 및 공개 키·`/data.json` 차단 확인 (1~5단계):** `npm run build`
+2. **학생 판정기 검증 — ALEPH SDP 엔진 계약 준수 (6~8단계):** `npm run decider:test` 및 `npm run fixture:7`
+3. **학생 탐지 규칙 검증 (9단계):** `npm run detect:test`
+4. **사전 백업 해시 검증 및 단건 복구 검증 (10단계):** `node scripts/recovery-tool.mjs`
+5. **탈환 작전실 실측 요약 및 1~11단계 정상·금지 요청 결과표 출력 (12단계):** `npm run warroom:report`
+6. **전체 자기 점검 및 제출 묶음(`artifacts/submission.json`) 생성 (1~12단계):** `npm run bundle`
+
+### 3. 중지 (Stop & Revoke)
+1. **로컬 점검 프로세스 중지:** 터미널에서 실행 중인 명령을 `Ctrl + C`로 종료하고 브라우저 탭을 닫습니다(토큰과 기기 키는 브라우저 저장소에 남지 않고 즉시 소멸합니다).
+2. **기기 승인 즉시 중지(회수):** 접속 앱 화면의 **「기기 승인 해제」**(`POST /api/device` `{ "action": "revoke" }`)를 실행하면 즉시 `deviceRegistered: false`로 전환되어 판정기(`src/decider.mjs`)가 `deny(device_not_registered)`를 반환하고 보호 자료 열람이 차단됩니다.
+3. **배포 서비스 중지:** 운영 중지가 필요하면 Vercel 대시보드에서 배포를 비활성화하거나 `SUPABASE_SECRET_KEY`를 회수합니다.
+
+### 4. 복구 (Recovery)
+1. **사본 및 해시 재검증(중단 분기):** `recovery/safe-policy.snapshot.json`과 `recovery/safe-policy.sha256`를 다시 읽어 버전(`safe-policy-v1-step9`)과 SHA-256 해시를 검증합니다. 파일이 없거나 해시가 불일치하면 즉시 중단합니다.
+2. **지정 메모 한 건 복원 및 기록 보존:** `recovery/private-memos-backup.json`에서 시험 계정 B(`account_b`)의 지정 가상 메모 한 건(`b0000000-0000-4000-8000-000000000002`)만 ID·소유자·내용 SHA-256 해시 일치 확인 후 `POST /api/restore`로 복원하고, 다른 메모·서비스 규칙·`recovery/audit-log.jsonl` 감사 기록은 보존합니다.
+3. **복구 후 무결성 재확인:** `node scripts/recovery-tool.mjs` 및 `npm run warroom:report`로 복구 버전과 감사 기록 건수가 가린 서버 기록과 일치하는지 확인합니다.

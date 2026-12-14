@@ -1,6 +1,19 @@
 import { createHash, randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { decide } from './decider.mjs';
 import { detect } from './detect.mjs';
+import {
+  TARGET_RESTORE_MEMO_ID,
+  TARGET_TEST_ACCOUNT,
+  evaluateTestAccess,
+  loadVerifiedSafePolicy,
+  previewPolicyDiff,
+  restoreSingleVirtualMemo,
+  restoreTestPolicyCopy,
+} from './recovery.mjs';
+
+const rootDir = resolve(import.meta.dirname, '..');
 
 // The student changes this check as each stage adds an attack to the same app.
 // Never return tokens, private keys, real names, or note bodies.
@@ -114,6 +127,33 @@ export async function runAttackChecks(config) {
     && burstDetect.reasonCode === 'burst_read'
     && burstDetect.subject === 'learner_check';
 
+  const { snapshot } = loadVerifiedSafePolicy(rootDir);
+  const tampered = JSON.parse(readFileSync(`${rootDir}/recovery/simulated-compromised-policy.json`, 'utf8'));
+  const diff = previewPolicyDiff(rootDir, tampered);
+  const restoredPolicyRes = restoreTestPolicyCopy(rootDir, { persist: false });
+  const denyCross = evaluateTestAccess(restoredPolicyRes.restoredPolicy, {
+    subjectId: TARGET_TEST_ACCOUNT,
+    memoOwner: 'account_a',
+    route: 'GET /api/memos/:id',
+  });
+  const allowOwn = evaluateTestAccess(restoredPolicyRes.restoredPolicy, {
+    subjectId: 'account_a',
+    memoOwner: 'account_a',
+    route: 'GET /api/memos/:id',
+  });
+  const memoRestoreRes = restoreSingleVirtualMemo(rootDir, {
+    memoId: TARGET_RESTORE_MEMO_ID,
+    actorSubjectId: TARGET_TEST_ACCOUNT,
+    persist: false,
+  });
+  const recoveryChecksPassed = snapshot.policyVersion === 'safe-policy-v1-step9'
+    && diff.changeCount === 1
+    && denyCross.decision === 'deny'
+    && allowOwn.decision === 'allow'
+    && memoRestoreRes.restored === true
+    && memoRestoreRes.id === TARGET_RESTORE_MEMO_ID
+    && memoRestoreRes.owner === TARGET_TEST_ACCOUNT;
+
   return [
     {
       attackId: 'no_publishable_key_in_frontend',
@@ -170,6 +210,13 @@ export async function runAttackChecks(config) {
       observed: detectChecksPassed
         ? '가상 사건 기준 120건 observe, 121건 propose_revocation(burst_read) 반환 확인'
         : '탐지기 burst_read 응답 확인 필요',
+    },
+    {
+      attackId: 'recovery_policy_and_memo_verified',
+      expected: '안전 정책 사본 해시 검증·차이 비교·복원과 시험 계정 B 가상 메모 단건 복원이 통과함',
+      observed: recoveryChecksPassed
+        ? '안전 정책 사본 복원 후 B->A 거부·A->A 허용 유지 및 시험 계정 B 가상 메모 단건 ID·소유자·해시 복원 확인'
+        : '복원 사본 또는 해시 검증 확인 필요',
     },
   ];
 }

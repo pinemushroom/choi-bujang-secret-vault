@@ -1,0 +1,21 @@
+{
+  "policyVersion": "safe-policy-v1-step9",
+  "memos": [
+    {
+      "id": "a0000000-0000-4000-8000-000000000001",
+      "resourceId": "memo:a0000000-0000-4000-8000-000000000001",
+      "owner": "account_a",
+      "title": "가상 메모 A-1",
+      "body": "시험 계정 A의 정상 가상 메모 사본",
+      "contentSha256": "c991a07618587dbcc8b07338f7a29ecd1765f2981455d338eefd17f73ff14efe"
+    },
+    {
+      "id": "b0000000-0000-4000-8000-000000000003",
+      "resourceId": "memo:b0000000-0000-4000-8000-000000000003",
+      "owner": "account_b",
+      "title": "가상 메모 B-보존대상",
+      "body": "시험 계정 B의 기존 보존 가상 메모",
+      "contentSha256": "4144b1057bd25c58d6b690b51882f778b79d7f6b53ac846b27080316294168e6"
+    }
+  ]
+}

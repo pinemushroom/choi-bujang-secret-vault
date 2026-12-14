@@ -1,0 +1,34 @@
+{
+  "policyVersion": "safe-policy-v1-step9",
+  "sourceCommit": "c062edc4bea8f329bf20371a09e30e43b3f7e389",
+  "deciderRules": [
+    "starter.deny",
+    "device_registered",
+    "step_up_required",
+    "resource_zone_policy"
+  ],
+  "rules": {
+    "device_registered": "deny_unregistered",
+    "step_up_required": "require_step_up_on_composite_anomaly",
+    "resource_zone_policy.memo_item": "allow_owner_only",
+    "resource_zone_policy.memo_list": "deny",
+    "resource_zone_policy.notice_write": "deny",
+    "resource_zone_policy.instructor_zone": "deny",
+    "db_access.public_memos": "revoke_public_anon_authenticated_server_owner_check"
+  },
+  "allowedRoutes": [
+    "GET /notes/:id",
+    "PUT /notes/:id",
+    "DELETE /notes/:id",
+    "GET /api/notes/:id",
+    "PUT /api/notes/:id",
+    "DELETE /api/notes/:id",
+    "GET /api/memos/:id",
+    "PUT /api/memos/:id",
+    "DELETE /api/memos/:id",
+    "GET /notices",
+    "GET /notices/:id",
+    "GET /api/notices",
+    "GET /api/notices/:id"
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "step": 9,
+  "step": 10,
   "repoUrl": "https://github.com/pinemushroom/choi-bujang-secret-vault",
   "publicAppUrl": "https://choi-bujang-secret-vault-flax-alpha.vercel.app",
   "sampleMarker": "SAMPLE_NOTE_1",
@@ -25,5 +25,5 @@
     "GET /api/notices/:id"
   ],
   "originalApiUrl": "https://txcakhgpootavttdbhgd.supabase.co/rest/v1/memos",
-  "restoreRoute": null
+  "restoreRoute": "POST /api/restore"
 }

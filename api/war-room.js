@@ -1,5 +1,6 @@
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createLoginVerifier } from '../src/verify-login.mjs';
 import { buildWarRoomReport } from '../src/war-room.mjs';
 
@@ -17,7 +18,7 @@ function getVerifier() {
 }
 
 export function createWarRoomHandler({
-  rootDir = resolve(import.meta.dirname, '..'),
+  rootDir = (existsSync(join(process.cwd(), 'recovery')) ? process.cwd() : fileURLToPath(new URL('..', import.meta.url))),
   verifyAuth = null,
 } = {}) {
   return async function handler(req, res) {

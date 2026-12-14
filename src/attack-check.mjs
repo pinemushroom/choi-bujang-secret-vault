@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { decide } from './decider.mjs';
 import { detect } from './detect.mjs';
 import {
@@ -13,7 +14,7 @@ import {
   restoreTestPolicyCopy,
 } from './recovery.mjs';
 
-const rootDir = resolve(import.meta.dirname, '..');
+const rootDir = fileURLToPath(new URL('..', import.meta.url));
 
 // 격리 환경 규칙: node:fs, node:path, node:url, node:child_process(git 읽기), node:crypto(randomUUID, sha256) 및
 // 공개 HTTPS GET/HEAD만 사용하며 src/verify-login.mjs(node:net, @supabase/supabase-js, jose)는 불러오지 않습니다.

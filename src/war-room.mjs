@@ -2,6 +2,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createDeviceHandler } from '../api/device.js';
 import instructorHandler from '../api/instructor.js';
 import memosHandler from '../api/memos.js';
@@ -70,7 +71,7 @@ function redactAuditRecord(entry, index) {
 }
 
 export async function buildWarRoomReport({
-  rootDir = resolve(import.meta.dirname, '..'),
+  rootDir = (existsSync(join(process.cwd(), 'recovery')) ? process.cwd() : fileURLToPath(new URL('..', import.meta.url))),
   deviceRegistryPath = resolve('/tmp', 'aleph-step11-approved-devices.json'),
   liveUser = null,
   liveAuthHeader = '',

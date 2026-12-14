@@ -122,7 +122,7 @@ export function restoreTestPolicyCopy(rootDir, {
 
   if (persist) {
     writeFileSync(testPolicyPath, `${JSON.stringify(restoredPolicy, null, 2)}\n`, 'utf8');
-    appendFileSync(auditPath, `${JSON.stringify(auditEntry)}\n`, 'utf8');
+    writeFileSync(auditPath, `${JSON.stringify(auditEntry)}\n`, { encoding: 'utf8', flag: 'a' });
   }
 
   return {
@@ -204,7 +204,7 @@ export function restoreSingleVirtualMemo(rootDir, {
 
   if (persist) {
     writeFileSync(storePath, `${JSON.stringify(nextStore, null, 2)}\n`, 'utf8');
-    appendFileSync(auditPath, `${JSON.stringify(auditEntry)}\n`, 'utf8');
+    writeFileSync(auditPath, `${JSON.stringify(auditEntry)}\n`, { encoding: 'utf8', flag: 'a' });
   }
 
   return {

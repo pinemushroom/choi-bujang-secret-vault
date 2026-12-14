@@ -6,7 +6,8 @@ export const TARGET_TEST_ACCOUNT = 'account_b';
 export const TARGET_RESTORE_MEMO_ID = 'b0000000-0000-4000-8000-000000000002';
 
 export function sha256Hex(text) {
-  return createHash('sha256').update(String(text), 'utf8').digest('hex');
+  const normalized = String(text).replace(/\r\n/gu, '\n');
+  return createHash('sha256').update(normalized, 'utf8').digest('hex');
 }
 
 export function memoContentHash(title, body) {

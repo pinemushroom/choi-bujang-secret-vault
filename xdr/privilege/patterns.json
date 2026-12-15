@@ -1,0 +1,43 @@
+{
+  "mitreTechniques": ["T1068", "T1078"],
+  "patterns": [
+    {
+      "name": "t1078_unauthorized_admin_group_escalation",
+      "conditions": {
+        "mitre": "T1078",
+        "minRuleLevel": 10,
+        "targetGroup": "administrators",
+        "signals": [
+          "일반 계정이 원격 주소 또는 업무 시간 외에 관리자(administrators) 그룹에 추가됨",
+          "동일 출처에서 다수 계정이 관리자 그룹에 추가되거나 제외 직후 재추가됨"
+        ]
+      },
+      "rationale": "MITRE ATT&CK T1078(Valid Accounts): 탈취하거나 오용한 정상 계정을 관리자 그룹에 편입시켜 지속적인 고권한을 확보하려는 명확한 권한 가로채기 행위입니다."
+    },
+    {
+      "name": "t1068_unfamiliar_or_offhours_privileged_execution",
+      "conditions": {
+        "mitre": "T1068",
+        "minRuleLevel": 10,
+        "signals": [
+          "처음 보는 출발 주소 또는 수업·업무 시간 외에 관리자 권한 명령 실행",
+          "세션 권한이 관리자 수준으로 승격되거나 타 계정의 권한을 도용해 명령 수행"
+        ]
+      },
+      "rationale": "MITRE ATT&CK T1068(Exploitation for Privilege Escalation): 비정상 출발지나 비업무 시간대에 권한 상승·타 계정 권한 도용으로 관리자 명령을 실행하는 명확한 권한 상승 악용 행위입니다."
+    },
+    {
+      "name": "t1068_t1078_low_impact_privilege_or_group_event",
+      "conditions": {
+        "mitre": ["T1068", "T1078"],
+        "minRuleLevel": 5,
+        "maxRuleLevel": 9,
+        "signals": [
+          "권한 상승 창 취소·명령 실패 1건 또는 후속 명령 없는 단발성 권한 상승",
+          "관리자 그룹이 아닌 과제·수업용 일반 그룹 추가 또는 그룹 설명 변경"
+        ]
+      },
+      "rationale": "MITRE ATT&CK T1068·T1078: 실제 관리자 권한 탈취나 후속 실행으로 이어지지 않았으나 권한·그룹 관련 변경이나 시도가 관측되어 경보 및 추적이 필요한 행위입니다."
+    }
+  ]
+}

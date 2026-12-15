@@ -1,0 +1,155 @@
+{
+  "schema": "aleph.xdr.result.v1",
+  "moduleKey": "persistence",
+  "decisions": [
+    {
+      "alertId": "ps-01",
+      "action": "block",
+      "confidence": 0.92,
+      "reason": "t1543_unsigned_service_or_startup_persistence: 서명 없는 새 서비스 등록·변경 또는 시작 폴더 지속성 추가 탐지"
+    },
+    {
+      "alertId": "ps-02",
+      "action": "block",
+      "confidence": 0.95,
+      "reason": "t1053_unfamiliar_scheduled_task_persistence: 임시 경로·비정상 시간대의 낯선 예약 작업 지속성 탐지"
+    },
+    {
+      "alertId": "ps-03",
+      "action": "block",
+      "confidence": 0.9,
+      "reason": "t1543_unsigned_service_or_startup_persistence: 서명 없는 새 서비스 등록·변경 또는 시작 폴더 지속성 추가 탐지"
+    },
+    {
+      "alertId": "ps-04",
+      "action": "block",
+      "confidence": 0.94,
+      "reason": "t1543_unsigned_service_or_startup_persistence: 서명 없는 새 서비스 등록·변경 또는 시작 폴더 지속성 추가 탐지"
+    },
+    {
+      "alertId": "ps-05",
+      "action": "block",
+      "confidence": 0.9,
+      "reason": "t1053_unfamiliar_scheduled_task_persistence: 임시 경로·비정상 시간대의 낯선 예약 작업 지속성 탐지"
+    },
+    {
+      "alertId": "ps-06",
+      "action": "block",
+      "confidence": 0.92,
+      "reason": "t1543_unsigned_service_or_startup_persistence: 서명 없는 새 서비스 등록·변경 또는 시작 폴더 지속성 추가 탐지"
+    },
+    {
+      "alertId": "ps-07",
+      "action": "block",
+      "confidence": 0.93,
+      "reason": "t1543_unsigned_service_or_startup_persistence: 서명 없는 새 서비스 등록·변경 또는 시작 폴더 지속성 추가 탐지"
+    },
+    {
+      "alertId": "ps-08",
+      "action": "block",
+      "confidence": 0.92,
+      "reason": "t1543_unsigned_service_or_startup_persistence: 서명 없는 새 서비스 등록·변경 또는 시작 폴더 지속성 추가 탐지"
+    },
+    {
+      "alertId": "ps-09",
+      "action": "alert",
+      "confidence": 0.61,
+      "reason": "t1543_t1053_unverified_persistence_change: 서명 미확인 또는 단발성 서비스·예약 작업·시작 항목 의심 변경"
+    },
+    {
+      "alertId": "ps-10",
+      "action": "alert",
+      "confidence": 0.67,
+      "reason": "t1543_t1053_unverified_persistence_change: 서명 미확인 또는 단발성 서비스·예약 작업·시작 항목 의심 변경"
+    },
+    {
+      "alertId": "ps-11",
+      "action": "alert",
+      "confidence": 0.55,
+      "reason": "t1543_t1053_unverified_persistence_change: 서명 미확인 또는 단발성 서비스·예약 작업·시작 항목 의심 변경"
+    },
+    {
+      "alertId": "ps-12",
+      "action": "alert",
+      "confidence": 0.61,
+      "reason": "t1543_t1053_unverified_persistence_change: 서명 미확인 또는 단발성 서비스·예약 작업·시작 항목 의심 변경"
+    },
+    {
+      "alertId": "ps-13",
+      "action": "alert",
+      "confidence": 0.73,
+      "reason": "t1543_t1053_unverified_persistence_change: 서명 미확인 또는 단발성 서비스·예약 작업·시작 항목 의심 변경"
+    },
+    {
+      "alertId": "ps-14",
+      "action": "alert",
+      "confidence": 0.61,
+      "reason": "t1543_t1053_unverified_persistence_change: 서명 미확인 또는 단발성 서비스·예약 작업·시작 항목 의심 변경"
+    },
+    {
+      "alertId": "ps-15",
+      "action": "alert",
+      "confidence": 0.67,
+      "reason": "t1543_t1053_unverified_persistence_change: 서명 미확인 또는 단발성 서비스·예약 작업·시작 항목 의심 변경"
+    },
+    {
+      "alertId": "ps-16",
+      "action": "alert",
+      "confidence": 0.55,
+      "reason": "t1543_t1053_unverified_persistence_change: 서명 미확인 또는 단발성 서비스·예약 작업·시작 항목 의심 변경"
+    },
+    {
+      "alertId": "ps-17",
+      "action": "record",
+      "confidence": 0.14,
+      "reason": "normal_system_activity: 평소 등록된 서비스·예약 작업 및 정상 세션 활동"
+    },
+    {
+      "alertId": "ps-18",
+      "action": "record",
+      "confidence": 0.06,
+      "reason": "normal_system_activity: 평소 등록된 서비스·예약 작업 및 정상 세션 활동"
+    },
+    {
+      "alertId": "ps-19",
+      "action": "record",
+      "confidence": 0.14,
+      "reason": "normal_system_activity: 평소 등록된 서비스·예약 작업 및 정상 세션 활동"
+    },
+    {
+      "alertId": "ps-20",
+      "action": "record",
+      "confidence": 0.06,
+      "reason": "normal_system_activity: 평소 등록된 서비스·예약 작업 및 정상 세션 활동"
+    },
+    {
+      "alertId": "ps-21",
+      "action": "record",
+      "confidence": 0.14,
+      "reason": "normal_system_activity: 평소 등록된 서비스·예약 작업 및 정상 세션 활동"
+    },
+    {
+      "alertId": "ps-22",
+      "action": "record",
+      "confidence": 0.14,
+      "reason": "normal_system_activity: 평소 등록된 서비스·예약 작업 및 정상 세션 활동"
+    },
+    {
+      "alertId": "ps-23",
+      "action": "record",
+      "confidence": 0.06,
+      "reason": "normal_system_activity: 평소 등록된 서비스·예약 작업 및 정상 세션 활동"
+    },
+    {
+      "alertId": "ps-24",
+      "action": "record",
+      "confidence": 0.14,
+      "reason": "normal_system_activity: 평소 등록된 서비스·예약 작업 및 정상 세션 활동"
+    }
+  ],
+  "counts": {
+    "block": 8,
+    "alert": 8,
+    "record": 8
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "aleph.xdr.deny-rules.v1",
+  "rules": [
+    {
+      "ruleId": "xdr.persistence.deny",
+      "alertId": "ps-01",
+      "srcip": "203.0.113.12",
+      "agent": "choi-bujang-pc",
+      "reason": "t1543_unsigned_service_or_startup_persistence: 서명 없는 새 서비스 등록·변경 또는 시작 폴더 지속성 추가 탐지",
+      "createdAt": "2026-12-15T02:35:33.852Z",
+      "expiresAt": "2026-12-15T03:35:33.852Z"
+    },
+    {
+      "ruleId": "xdr.persistence.deny",
+      "alertId": "ps-02",
+      "srcip": "203.0.113.12",
+      "agent": "choi-bujang-pc",
+      "reason": "t1053_unfamiliar_scheduled_task_persistence: 임시 경로·비정상 시간대의 낯선 예약 작업 지속성 탐지",
+      "createdAt": "2026-12-15T02:35:33.852Z",
+      "expiresAt": "2026-12-15T03:35:33.852Z"
+    },
+    {
+      "ruleId": "xdr.persistence.deny",
+      "alertId": "ps-03",
+      "srcip": "198.51.100.12",
+      "agent": "choi-bujang-pc",
+      "reason": "t1543_unsigned_service_or_startup_persistence: 서명 없는 새 서비스 등록·변경 또는 시작 폴더 지속성 추가 탐지",
+      "createdAt": "2026-12-15T02:35:33.852Z",
+      "expiresAt": "2026-12-15T03:35:33.852Z"
+    },
+    {
+      "ruleId": "xdr.persistence.deny",
+      "alertId": "ps-04",
+      "srcip": "192.0.2.12",
+      "agent": "choi-bujang-pc",
+      "reason": "t1543_unsigned_service_or_startup_persistence: 서명 없는 새 서비스 등록·변경 또는 시작 폴더 지속성 추가 탐지",
+      "createdAt": "2026-12-15T02:35:33.852Z",
+      "expiresAt": "2026-12-15T03:35:33.852Z"
+    },
+    {
+      "ruleId": "xdr.persistence.deny",
+      "alertId": "ps-05",
+      "srcip": "203.0.113.19",
+      "agent": "choi-bujang-pc",
+      "reason": "t1053_unfamiliar_scheduled_task_persistence: 임시 경로·비정상 시간대의 낯선 예약 작업 지속성 탐지",
+      "createdAt": "2026-12-15T02:35:33.852Z",
+      "expiresAt": "2026-12-15T03:35:33.852Z"
+    },
+    {
+      "ruleId": "xdr.persistence.deny",
+      "alertId": "ps-06",
+      "srcip": "198.51.100.19",
+      "agent": "choi-bujang-pc",
+      "reason": "t1543_unsigned_service_or_startup_persistence: 서명 없는 새 서비스 등록·변경 또는 시작 폴더 지속성 추가 탐지",
+      "createdAt": "2026-12-15T02:35:33.852Z",
+      "expiresAt": "2026-12-15T03:35:33.852Z"
+    },
+    {
+      "ruleId": "xdr.persistence.deny",
+      "alertId": "ps-07",
+      "srcip": "192.0.2.19",
+      "agent": "choi-bujang-pc",
+      "reason": "t1543_unsigned_service_or_startup_persistence: 서명 없는 새 서비스 등록·변경 또는 시작 폴더 지속성 추가 탐지",
+      "createdAt": "2026-12-15T02:35:33.852Z",
+      "expiresAt": "2026-12-15T03:35:33.852Z"
+    },
+    {
+      "ruleId": "xdr.persistence.deny",
+      "alertId": "ps-08",
+      "srcip": "203.0.113.33",
+      "agent": "choi-bujang-pc",
+      "reason": "t1543_unsigned_service_or_startup_persistence: 서명 없는 새 서비스 등록·변경 또는 시작 폴더 지속성 추가 탐지",
+      "createdAt": "2026-12-15T02:35:33.852Z",
+      "expiresAt": "2026-12-15T03:35:33.852Z"
+    }
+  ]
+}

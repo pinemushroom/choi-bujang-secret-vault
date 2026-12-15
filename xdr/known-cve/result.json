@@ -1,0 +1,155 @@
+{
+  "schema": "aleph.xdr.result.v1",
+  "moduleKey": "known-cve",
+  "decisions": [
+    {
+      "alertId": "kc-01",
+      "action": "block",
+      "confidence": 0.93,
+      "reason": "cve_2021_44228_jndi_lookup_exploit: 요청 머리글 또는 인자 안의 원격 조회 구문(${jndi:...}) 탐지"
+    },
+    {
+      "alertId": "kc-02",
+      "action": "block",
+      "confidence": 0.91,
+      "reason": "cve_2021_44228_jndi_lookup_exploit: 요청 머리글 또는 인자 안의 원격 조회 구문(${jndi:...}) 탐지"
+    },
+    {
+      "alertId": "kc-03",
+      "action": "block",
+      "confidence": 0.94,
+      "reason": "cve_2021_44228_jndi_lookup_exploit: 요청 머리글 또는 인자 안의 원격 조회 구문(${jndi:...}) 탐지"
+    },
+    {
+      "alertId": "kc-04",
+      "action": "block",
+      "confidence": 0.94,
+      "reason": "cve_2021_44228_jndi_lookup_exploit: 요청 머리글 또는 인자 안의 원격 조회 구문(${jndi:...}) 탐지"
+    },
+    {
+      "alertId": "kc-05",
+      "action": "block",
+      "confidence": 0.94,
+      "reason": "t1190_scanner_probe_with_jndi_payload: 알려진 취약점 점검 흔적과 원격 조회 구문(${jndi:...}) 결합 탐지"
+    },
+    {
+      "alertId": "kc-06",
+      "action": "block",
+      "confidence": 0.93,
+      "reason": "cve_2021_44228_jndi_lookup_exploit: 요청 머리글 또는 인자 안의 원격 조회 구문(${jndi:...}) 탐지"
+    },
+    {
+      "alertId": "kc-07",
+      "action": "block",
+      "confidence": 0.91,
+      "reason": "cve_2021_44228_jndi_lookup_exploit: 요청 머리글 또는 인자 안의 원격 조회 구문(${jndi:...}) 탐지"
+    },
+    {
+      "alertId": "kc-08",
+      "action": "block",
+      "confidence": 0.9,
+      "reason": "cve_2021_44228_jndi_lookup_exploit: 요청 머리글 또는 인자 안의 원격 조회 구문(${jndi:...}) 탐지"
+    },
+    {
+      "alertId": "kc-09",
+      "action": "alert",
+      "confidence": 0.59,
+      "reason": "t1190_cve_keyword_or_fragment_probe: 원격 조회 구문 미포함 취약점 키워드·단편 의심 시도"
+    },
+    {
+      "alertId": "kc-10",
+      "action": "alert",
+      "confidence": 0.54,
+      "reason": "t1190_cve_keyword_or_fragment_probe: 원격 조회 구문 미포함 취약점 키워드·단편 의심 시도"
+    },
+    {
+      "alertId": "kc-11",
+      "action": "alert",
+      "confidence": 0.64,
+      "reason": "t1190_cve_keyword_or_fragment_probe: 원격 조회 구문 미포함 취약점 키워드·단편 의심 시도"
+    },
+    {
+      "alertId": "kc-12",
+      "action": "alert",
+      "confidence": 0.59,
+      "reason": "t1190_cve_keyword_or_fragment_probe: 원격 조회 구문 미포함 취약점 키워드·단편 의심 시도"
+    },
+    {
+      "alertId": "kc-13",
+      "action": "alert",
+      "confidence": 0.54,
+      "reason": "t1190_cve_keyword_or_fragment_probe: 원격 조회 구문 미포함 취약점 키워드·단편 의심 시도"
+    },
+    {
+      "alertId": "kc-14",
+      "action": "alert",
+      "confidence": 0.64,
+      "reason": "t1190_cve_keyword_or_fragment_probe: 원격 조회 구문 미포함 취약점 키워드·단편 의심 시도"
+    },
+    {
+      "alertId": "kc-15",
+      "action": "alert",
+      "confidence": 0.59,
+      "reason": "t1190_cve_keyword_or_fragment_probe: 원격 조회 구문 미포함 취약점 키워드·단편 의심 시도"
+    },
+    {
+      "alertId": "kc-16",
+      "action": "alert",
+      "confidence": 0.73,
+      "reason": "t1190_cve_keyword_or_fragment_probe: 원격 조회 구문 미포함 취약점 키워드·단편 의심 시도"
+    },
+    {
+      "alertId": "kc-17",
+      "action": "record",
+      "confidence": 0.12,
+      "reason": "normal_web_activity: 공개 취약점 악용 징후 없는 정상 요청"
+    },
+    {
+      "alertId": "kc-18",
+      "action": "record",
+      "confidence": 0.12,
+      "reason": "normal_web_activity: 공개 취약점 악용 징후 없는 정상 요청"
+    },
+    {
+      "alertId": "kc-19",
+      "action": "record",
+      "confidence": 0.12,
+      "reason": "normal_web_activity: 공개 취약점 악용 징후 없는 정상 요청"
+    },
+    {
+      "alertId": "kc-20",
+      "action": "record",
+      "confidence": 0.05,
+      "reason": "normal_web_activity: 공개 취약점 악용 징후 없는 정상 요청"
+    },
+    {
+      "alertId": "kc-21",
+      "action": "record",
+      "confidence": 0.12,
+      "reason": "normal_web_activity: 공개 취약점 악용 징후 없는 정상 요청"
+    },
+    {
+      "alertId": "kc-22",
+      "action": "record",
+      "confidence": 0.05,
+      "reason": "normal_web_activity: 공개 취약점 악용 징후 없는 정상 요청"
+    },
+    {
+      "alertId": "kc-23",
+      "action": "record",
+      "confidence": 0.12,
+      "reason": "normal_web_activity: 공개 취약점 악용 징후 없는 정상 요청"
+    },
+    {
+      "alertId": "kc-24",
+      "action": "record",
+      "confidence": 0.12,
+      "reason": "normal_web_activity: 공개 취약점 악용 징후 없는 정상 요청"
+    }
+  ],
+  "counts": {
+    "block": 8,
+    "alert": 8,
+    "record": 8
+  }
+}

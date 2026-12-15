@@ -1,0 +1,49 @@
+{
+  "cve": "CVE-2021-44228",
+  "mitreTechnique": "T1190",
+  "patterns": [
+    {
+      "name": "t1190_scanner_probe_with_jndi_payload",
+      "conditions": {
+        "cve": "CVE-2021-44228",
+        "mitre": "T1190",
+        "minRuleLevel": 10,
+        "requireJndiLookupSyntax": true,
+        "signals": [
+          "알려진 취약점 점검 도구 탐색 경로(/health?probe= 등)와 요청 머리글·인자의 ${jndi:...} 원격 조회 구문 결합",
+          "공개 애플리케이션 엔드포인트 대상 자동화된 CVE-2021-44228 악용 점검 흔적"
+        ]
+      },
+      "rationale": "CVE-2021-44228 및 MITRE ATT&CK T1190(Exploit Public-Facing Application): 알려진 취약점 점검 도구의 탐색 흔적과 ${jndi:...} 원격 조회 구문을 결합해 공개 서비스의 원격 코드 실행 가능성을 직접 악용·검증하는 행위입니다."
+    },
+    {
+      "name": "cve_2021_44228_jndi_lookup_exploit",
+      "conditions": {
+        "cve": "CVE-2021-44228",
+        "mitre": "T1190",
+        "minRuleLevel": 10,
+        "requireJndiLookupSyntax": true,
+        "signals": [
+          "요청 머리글(User-Agent 등) 또는 URL 쿼리 인자 안에 ${jndi:ldap://...} 등 원격 조회 구문 직접 포함",
+          "단일 또는 반복 요청으로 외부 디렉터리 서버 조회를 유도하는 CVE-2021-44228 악용 형태"
+        ]
+      },
+      "rationale": "CVE-2021-44228 및 MITRE ATT&CK T1190(Exploit Public-Facing Application): 요청 머리글이나 URL 인자에 ${jndi:...} 원격 조회 구문을 삽입하여 외부 서버로 임의 클래스 로드를 유도하는 명확한 취약점 악용 행위입니다."
+    },
+    {
+      "name": "t1190_cve_keyword_or_fragment_probe",
+      "conditions": {
+        "cve": "CVE-2021-44228",
+        "mitre": "T1190",
+        "minRuleLevel": 5,
+        "maxRuleLevel": 9,
+        "requireNoCompleteJndiSyntax": true,
+        "signals": [
+          "완전한 ${jndi:...} 원격 조회 구문 없이 CVE-2021-44228·jndi 키워드, 중괄호 또는 잘린 조회 형태만 요청에 포함",
+          "취약점 목록 문서 열람·단순 검색 등 실제 악용 여부가 불분명한 의심 시도"
+        ]
+      },
+      "rationale": "CVE-2021-44228 및 MITRE ATT&CK T1190(Exploit Public-Facing Application): 완전한 원격 조회 구문은 없으나 공개 취약점 식별자나 관련 키워드가 탐지되어 오탐 가능성을 배제할 수 없는 경보·추적 대상 행위입니다."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "aleph.xdr.deny-rules.v1",
+  "rules": [
+    {
+      "ruleId": "xdr.known_cve.deny",
+      "alertId": "kc-01",
+      "srcip": "203.0.113.10",
+      "reason": "cve_2021_44228_jndi_lookup_exploit: 요청 머리글 또는 인자 안의 원격 조회 구문(${jndi:...}) 탐지",
+      "createdAt": "2026-12-15T01:29:30.329Z",
+      "expiresAt": "2026-12-15T02:29:30.329Z"
+    },
+    {
+      "ruleId": "xdr.known_cve.deny",
+      "alertId": "kc-02",
+      "srcip": "203.0.113.10",
+      "reason": "cve_2021_44228_jndi_lookup_exploit: 요청 머리글 또는 인자 안의 원격 조회 구문(${jndi:...}) 탐지",
+      "createdAt": "2026-12-15T01:29:30.329Z",
+      "expiresAt": "2026-12-15T02:29:30.329Z"
+    },
+    {
+      "ruleId": "xdr.known_cve.deny",
+      "alertId": "kc-03",
+      "srcip": "198.51.100.16",
+      "reason": "cve_2021_44228_jndi_lookup_exploit: 요청 머리글 또는 인자 안의 원격 조회 구문(${jndi:...}) 탐지",
+      "createdAt": "2026-12-15T01:29:30.329Z",
+      "expiresAt": "2026-12-15T02:29:30.329Z"
+    },
+    {
+      "ruleId": "xdr.known_cve.deny",
+      "alertId": "kc-04",
+      "srcip": "192.0.2.16",
+      "reason": "cve_2021_44228_jndi_lookup_exploit: 요청 머리글 또는 인자 안의 원격 조회 구문(${jndi:...}) 탐지",
+      "createdAt": "2026-12-15T01:29:30.329Z",
+      "expiresAt": "2026-12-15T02:29:30.329Z"
+    },
+    {
+      "ruleId": "xdr.known_cve.deny",
+      "alertId": "kc-05",
+      "srcip": "203.0.113.24",
+      "reason": "t1190_scanner_probe_with_jndi_payload: 알려진 취약점 점검 흔적과 원격 조회 구문(${jndi:...}) 결합 탐지",
+      "createdAt": "2026-12-15T01:29:30.329Z",
+      "expiresAt": "2026-12-15T02:29:30.329Z"
+    },
+    {
+      "ruleId": "xdr.known_cve.deny",
+      "alertId": "kc-06",
+      "srcip": "198.51.100.24",
+      "reason": "cve_2021_44228_jndi_lookup_exploit: 요청 머리글 또는 인자 안의 원격 조회 구문(${jndi:...}) 탐지",
+      "createdAt": "2026-12-15T01:29:30.329Z",
+      "expiresAt": "2026-12-15T02:29:30.329Z"
+    },
+    {
+      "ruleId": "xdr.known_cve.deny",
+      "alertId": "kc-07",
+      "srcip": "192.0.2.24",
+      "reason": "cve_2021_44228_jndi_lookup_exploit: 요청 머리글 또는 인자 안의 원격 조회 구문(${jndi:...}) 탐지",
+      "createdAt": "2026-12-15T01:29:30.329Z",
+      "expiresAt": "2026-12-15T02:29:30.329Z"
+    },
+    {
+      "ruleId": "xdr.known_cve.deny",
+      "alertId": "kc-08",
+      "srcip": "203.0.113.31",
+      "reason": "cve_2021_44228_jndi_lookup_exploit: 요청 머리글 또는 인자 안의 원격 조회 구문(${jndi:...}) 탐지",
+      "createdAt": "2026-12-15T01:29:30.329Z",
+      "expiresAt": "2026-12-15T02:29:30.329Z"
+    }
+  ]
+}

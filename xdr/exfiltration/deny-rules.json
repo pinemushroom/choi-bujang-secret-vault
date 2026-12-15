@@ -1,0 +1,115 @@
+{
+  "schema": "aleph.xdr.deny-rules.v1",
+  "rules": [
+    {
+      "ruleId": "xdr.exfiltration.deny",
+      "alertId": "ex-01",
+      "dstip": "203.0.113.50",
+      "srcip": "192.0.2.20",
+      "srcuser": "user01",
+      "bytes": 240000000,
+      "reason": "t1048_unfamiliar_destination_or_offhours_archive_exfiltration: 처음 보는 목적지·비정상 경로·업무 시간 외 대용량 압축/자료 유출 탐지",
+      "createdAt": "2026-12-15T03:20:15.223Z",
+      "expiresAt": "2026-12-15T04:20:15.223Z"
+    },
+    {
+      "ruleId": "xdr.exfiltration.deny",
+      "alertId": "ex-02",
+      "dstip": "198.51.100.40",
+      "srcip": "192.0.2.20",
+      "srcuser": "user01",
+      "bytes": 180000000,
+      "reason": "t1048_unfamiliar_destination_or_offhours_archive_exfiltration: 처음 보는 목적지·비정상 경로·업무 시간 외 대용량 압축/자료 유출 탐지",
+      "createdAt": "2026-12-15T03:20:15.223Z",
+      "expiresAt": "2026-12-15T04:20:15.223Z"
+    },
+    {
+      "ruleId": "xdr.exfiltration.deny",
+      "alertId": "ex-03",
+      "dstip": "203.0.113.50",
+      "srcip": "198.51.100.20",
+      "srcuser": "user02",
+      "bytes": 90000000,
+      "reason": "t1041_c2_channel_bulk_data_exfiltration: 명령 통로·외부 주소로 대용량 자료 일괄·반복 반출 탐지",
+      "createdAt": "2026-12-15T03:20:15.223Z",
+      "expiresAt": "2026-12-15T04:20:15.223Z"
+    },
+    {
+      "ruleId": "xdr.exfiltration.deny",
+      "alertId": "ex-04",
+      "dstip": "198.51.100.40",
+      "srcip": "203.0.113.20",
+      "srcuser": "user03",
+      "bytes": 120000000,
+      "reason": "t1048_unfamiliar_destination_or_offhours_archive_exfiltration: 처음 보는 목적지·비정상 경로·업무 시간 외 대용량 압축/자료 유출 탐지",
+      "createdAt": "2026-12-15T03:20:15.223Z",
+      "expiresAt": "2026-12-15T04:20:15.223Z"
+    },
+    {
+      "ruleId": "xdr.exfiltration.deny",
+      "alertId": "ex-05",
+      "dstip": "203.0.113.55",
+      "srcip": "192.0.2.25",
+      "srcuser": "user04",
+      "bytes": 70000000,
+      "reason": "t1041_c2_channel_bulk_data_exfiltration: 명령 통로·외부 주소로 대용량 자료 일괄·반복 반출 탐지",
+      "createdAt": "2026-12-15T03:20:15.223Z",
+      "expiresAt": "2026-12-15T04:20:15.223Z"
+    },
+    {
+      "ruleId": "xdr.exfiltration.deny",
+      "alertId": "ex-06",
+      "dstip": "192.0.2.90",
+      "srcip": "198.51.100.25",
+      "srcuser": "user05",
+      "bytes": 210000000,
+      "reason": "t1048_unfamiliar_destination_or_offhours_archive_exfiltration: 처음 보는 목적지·비정상 경로·업무 시간 외 대용량 압축/자료 유출 탐지",
+      "createdAt": "2026-12-15T03:20:15.223Z",
+      "expiresAt": "2026-12-15T04:20:15.223Z"
+    },
+    {
+      "ruleId": "xdr.exfiltration.deny",
+      "alertId": "ex-07",
+      "dstip": "198.51.100.45",
+      "srcip": "203.0.113.25",
+      "srcuser": "user06",
+      "bytes": 150000000,
+      "reason": "t1048_unfamiliar_destination_or_offhours_archive_exfiltration: 처음 보는 목적지·비정상 경로·업무 시간 외 대용량 압축/자료 유출 탐지",
+      "createdAt": "2026-12-15T03:20:15.223Z",
+      "expiresAt": "2026-12-15T04:20:15.223Z"
+    },
+    {
+      "ruleId": "xdr.exfiltration.deny",
+      "alertId": "ex-08",
+      "dstip": "203.0.113.60",
+      "srcip": "192.0.2.26",
+      "srcuser": "user07",
+      "bytes": 320000000,
+      "reason": "t1041_c2_channel_bulk_data_exfiltration: 명령 통로·외부 주소로 대용량 자료 일괄·반복 반출 탐지",
+      "createdAt": "2026-12-15T03:20:15.223Z",
+      "expiresAt": "2026-12-15T04:20:15.223Z"
+    },
+    {
+      "ruleId": "xdr.exfiltration.deny",
+      "alertId": "ex-09",
+      "dstip": "203.0.113.61",
+      "srcip": "198.51.100.26",
+      "srcuser": "user08",
+      "bytes": 80000000,
+      "reason": "t1041_c2_channel_bulk_data_exfiltration: 명령 통로·외부 주소로 대용량 자료 일괄·반복 반출 탐지",
+      "createdAt": "2026-12-15T03:20:15.223Z",
+      "expiresAt": "2026-12-15T04:20:15.223Z"
+    },
+    {
+      "ruleId": "xdr.exfiltration.deny",
+      "alertId": "ex-10",
+      "dstip": "198.51.100.46",
+      "srcip": "203.0.113.26",
+      "srcuser": "user01",
+      "bytes": 110000000,
+      "reason": "t1048_unfamiliar_destination_or_offhours_archive_exfiltration: 처음 보는 목적지·비정상 경로·업무 시간 외 대용량 압축/자료 유출 탐지",
+      "createdAt": "2026-12-15T03:20:15.223Z",
+      "expiresAt": "2026-12-15T04:20:15.223Z"
+    }
+  ]
+}

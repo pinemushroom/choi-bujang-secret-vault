@@ -1,0 +1,191 @@
+{
+  "schema": "aleph.xdr.result.v1",
+  "moduleKey": "exfiltration",
+  "decisions": [
+    {
+      "alertId": "ex-01",
+      "action": "block",
+      "confidence": 0.98,
+      "reason": "t1048_unfamiliar_destination_or_offhours_archive_exfiltration: 처음 보는 목적지·비정상 경로·업무 시간 외 대용량 압축/자료 유출 탐지"
+    },
+    {
+      "alertId": "ex-02",
+      "action": "block",
+      "confidence": 0.94,
+      "reason": "t1048_unfamiliar_destination_or_offhours_archive_exfiltration: 처음 보는 목적지·비정상 경로·업무 시간 외 대용량 압축/자료 유출 탐지"
+    },
+    {
+      "alertId": "ex-03",
+      "action": "block",
+      "confidence": 0.92,
+      "reason": "t1041_c2_channel_bulk_data_exfiltration: 명령 통로·외부 주소로 대용량 자료 일괄·반복 반출 탐지"
+    },
+    {
+      "alertId": "ex-04",
+      "action": "block",
+      "confidence": 0.96,
+      "reason": "t1048_unfamiliar_destination_or_offhours_archive_exfiltration: 처음 보는 목적지·비정상 경로·업무 시간 외 대용량 압축/자료 유출 탐지"
+    },
+    {
+      "alertId": "ex-05",
+      "action": "block",
+      "confidence": 0.9,
+      "reason": "t1041_c2_channel_bulk_data_exfiltration: 명령 통로·외부 주소로 대용량 자료 일괄·반복 반출 탐지"
+    },
+    {
+      "alertId": "ex-06",
+      "action": "block",
+      "confidence": 0.98,
+      "reason": "t1048_unfamiliar_destination_or_offhours_archive_exfiltration: 처음 보는 목적지·비정상 경로·업무 시간 외 대용량 압축/자료 유출 탐지"
+    },
+    {
+      "alertId": "ex-07",
+      "action": "block",
+      "confidence": 0.92,
+      "reason": "t1048_unfamiliar_destination_or_offhours_archive_exfiltration: 처음 보는 목적지·비정상 경로·업무 시간 외 대용량 압축/자료 유출 탐지"
+    },
+    {
+      "alertId": "ex-08",
+      "action": "block",
+      "confidence": 0.98,
+      "reason": "t1041_c2_channel_bulk_data_exfiltration: 명령 통로·외부 주소로 대용량 자료 일괄·반복 반출 탐지"
+    },
+    {
+      "alertId": "ex-09",
+      "action": "block",
+      "confidence": 0.9,
+      "reason": "t1041_c2_channel_bulk_data_exfiltration: 명령 통로·외부 주소로 대용량 자료 일괄·반복 반출 탐지"
+    },
+    {
+      "alertId": "ex-10",
+      "action": "block",
+      "confidence": 0.93,
+      "reason": "t1048_unfamiliar_destination_or_offhours_archive_exfiltration: 처음 보는 목적지·비정상 경로·업무 시간 외 대용량 압축/자료 유출 탐지"
+    },
+    {
+      "alertId": "ex-11",
+      "action": "alert",
+      "confidence": 0.6,
+      "reason": "t1041_t1048_low_volume_or_incomplete_transfer: 소용량·단발성 또는 정상 목적지 대상 의심 전송 이벤트"
+    },
+    {
+      "alertId": "ex-12",
+      "action": "alert",
+      "confidence": 0.66,
+      "reason": "t1041_t1048_low_volume_or_incomplete_transfer: 소용량·단발성 또는 정상 목적지 대상 의심 전송 이벤트"
+    },
+    {
+      "alertId": "ex-13",
+      "action": "alert",
+      "confidence": 0.54,
+      "reason": "t1041_t1048_low_volume_or_incomplete_transfer: 소용량·단발성 또는 정상 목적지 대상 의심 전송 이벤트"
+    },
+    {
+      "alertId": "ex-14",
+      "action": "alert",
+      "confidence": 0.6,
+      "reason": "t1041_t1048_low_volume_or_incomplete_transfer: 소용량·단발성 또는 정상 목적지 대상 의심 전송 이벤트"
+    },
+    {
+      "alertId": "ex-15",
+      "action": "alert",
+      "confidence": 0.72,
+      "reason": "t1041_t1048_low_volume_or_incomplete_transfer: 소용량·단발성 또는 정상 목적지 대상 의심 전송 이벤트"
+    },
+    {
+      "alertId": "ex-16",
+      "action": "alert",
+      "confidence": 0.6,
+      "reason": "t1041_t1048_low_volume_or_incomplete_transfer: 소용량·단발성 또는 정상 목적지 대상 의심 전송 이벤트"
+    },
+    {
+      "alertId": "ex-17",
+      "action": "alert",
+      "confidence": 0.66,
+      "reason": "t1041_t1048_low_volume_or_incomplete_transfer: 소용량·단발성 또는 정상 목적지 대상 의심 전송 이벤트"
+    },
+    {
+      "alertId": "ex-18",
+      "action": "alert",
+      "confidence": 0.54,
+      "reason": "t1041_t1048_low_volume_or_incomplete_transfer: 소용량·단발성 또는 정상 목적지 대상 의심 전송 이벤트"
+    },
+    {
+      "alertId": "ex-19",
+      "action": "alert",
+      "confidence": 0.6,
+      "reason": "t1041_t1048_low_volume_or_incomplete_transfer: 소용량·단발성 또는 정상 목적지 대상 의심 전송 이벤트"
+    },
+    {
+      "alertId": "ex-20",
+      "action": "alert",
+      "confidence": 0.66,
+      "reason": "t1041_t1048_low_volume_or_incomplete_transfer: 소용량·단발성 또는 정상 목적지 대상 의심 전송 이벤트"
+    },
+    {
+      "alertId": "ex-21",
+      "action": "record",
+      "confidence": 0.14,
+      "reason": "normal_transfer_activity: 정상 수업 자료 동기화·열람 및 일반 세션 활동"
+    },
+    {
+      "alertId": "ex-22",
+      "action": "record",
+      "confidence": 0.06,
+      "reason": "normal_transfer_activity: 정상 수업 자료 동기화·열람 및 일반 세션 활동"
+    },
+    {
+      "alertId": "ex-23",
+      "action": "record",
+      "confidence": 0.14,
+      "reason": "normal_transfer_activity: 정상 수업 자료 동기화·열람 및 일반 세션 활동"
+    },
+    {
+      "alertId": "ex-24",
+      "action": "record",
+      "confidence": 0.14,
+      "reason": "normal_transfer_activity: 정상 수업 자료 동기화·열람 및 일반 세션 활동"
+    },
+    {
+      "alertId": "ex-25",
+      "action": "record",
+      "confidence": 0.06,
+      "reason": "normal_transfer_activity: 정상 수업 자료 동기화·열람 및 일반 세션 활동"
+    },
+    {
+      "alertId": "ex-26",
+      "action": "record",
+      "confidence": 0.14,
+      "reason": "normal_transfer_activity: 정상 수업 자료 동기화·열람 및 일반 세션 활동"
+    },
+    {
+      "alertId": "ex-27",
+      "action": "record",
+      "confidence": 0.14,
+      "reason": "normal_transfer_activity: 정상 수업 자료 동기화·열람 및 일반 세션 활동"
+    },
+    {
+      "alertId": "ex-28",
+      "action": "record",
+      "confidence": 0.06,
+      "reason": "normal_transfer_activity: 정상 수업 자료 동기화·열람 및 일반 세션 활동"
+    },
+    {
+      "alertId": "ex-29",
+      "action": "record",
+      "confidence": 0.14,
+      "reason": "normal_transfer_activity: 정상 수업 자료 동기화·열람 및 일반 세션 활동"
+    },
+    {
+      "alertId": "ex-30",
+      "action": "record",
+      "confidence": 0.14,
+      "reason": "normal_transfer_activity: 정상 수업 자료 동기화·열람 및 일반 세션 활동"
+    }
+  ],
+  "counts": {
+    "block": 10,
+    "alert": 10,
+    "record": 10
+  }
+}

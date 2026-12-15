@@ -1,0 +1,44 @@
+{
+  "mitreTechniques": ["T1041", "T1048"],
+  "patterns": [
+    {
+      "name": "t1048_unfamiliar_destination_or_offhours_archive_exfiltration",
+      "conditions": {
+        "mitre": "T1048",
+        "minRuleLevel": 10,
+        "minBytes": 50000000,
+        "signals": [
+          "처음 보는 외부 목적지 또는 비정상 포트로 대용량 자료·압축 파일 연속 전송",
+          "수업·업무 시간 외에 외부 주소로 압축 파일 반출 또는 다회 반복 전송"
+        ]
+      },
+      "rationale": "MITRE ATT&CK T1048(Exfiltration Over Alternative Protocol): 비정상 포트나 처음 보는 외부 목적지, 업무 시간 외 경로를 이용해 대용량 파일 및 압축 묶음을 외부로 빼돌리는 명확한 자료 유출 행위입니다."
+    },
+    {
+      "name": "t1041_c2_channel_bulk_data_exfiltration",
+      "conditions": {
+        "mitre": "T1041",
+        "minRuleLevel": 10,
+        "minBytes": 50000000,
+        "signals": [
+          "명령 통로(C2) 또는 외부 주소로 대용량 파일·자료실 전체·메모 묶음 일괄 전송",
+          "동일 외부 목적지로 대용량 전송이 단시간에 반복 수행됨"
+        ]
+      },
+      "rationale": "MITRE ATT&CK T1041(Exfiltration Over C2 Channel): 공격자가 확보한 명령 통로나 외부 연결 채널을 통해 대량의 내부 자료를 한 번에 또는 반복적으로 반출하는 명확한 자료 유출 행위입니다."
+    },
+    {
+      "name": "t1041_t1048_low_volume_or_incomplete_transfer",
+      "conditions": {
+        "mitre": ["T1041", "T1048"],
+        "minRuleLevel": 5,
+        "maxRuleLevel": 9,
+        "signals": [
+          "평소 수업 목적지 대상 일시적 전송량 증가 또는 소용량·실패 1건 전송",
+          "압축 파일 생성 후 외부 전송 미발생 또는 백업성 단발 전송"
+        ]
+      },
+      "rationale": "MITRE ATT&CK T1041·T1048: 대용량 무단 유출로 단정하기에는 전송량이 작거나 정상 목적지·실패 건에 해당해 관리자 확인과 추적이 필요한 의심 전송 행위입니다."
+    }
+  ]
+}
